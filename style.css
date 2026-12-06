@@ -69,7 +69,7 @@ img { display: block; max-width: 100%; height: auto; }
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--s-6); }
 ::-webkit-scrollbar { width: 12px; } ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 10px; border: 3px solid var(--bg); }
-.skip { position: absolute; left: 12px; top: -60px; background: var(--surface); color: var(--ink); padding: 10px 14px; border-radius: var(--r-ctl); z-index: 30; }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--surface); color: var(--ink); padding: 12px 16px; border-radius: var(--r-ctl); z-index: 30; }
 .skip:focus { top: 12px; }
 
 /* Images claires / sombres : seule celle du thème affiché est chargée (loading=lazy + display:none) */
@@ -89,6 +89,7 @@ img { display: block; max-width: 100%; height: auto; }
 .btn.quiet:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
 .btn.big { padding: 15px 22px; font-size: 16px; }
 .btn[aria-busy="true"] { cursor: progress; }
+.dock .btn { min-height: 44px; } .dock .btn.quiet { min-width: 44px; }
 
 /* Accueil */
 .hero { padding-top: var(--s-8); }
@@ -104,10 +105,13 @@ img { display: block; max-width: 100%; height: auto; }
 .dl-meta.err { color: var(--danger); }
 .sk { display: inline-block; width: 21ch; max-width: 100%; height: .9em; vertical-align: -1px; border-radius: var(--r-xs); background: var(--sunk); }
 .hero .small { font-size: var(--text-sm); color: var(--muted); margin-top: var(--s-3); max-width: 60ch; }
-/* la capture du dock déborde à droite de l'écran, comme une barre posée en bas */
-.hero-shot { margin-top: var(--s-7); margin-right: calc(-1 * max(var(--s-6), (100cqw - 1200px) / 2 + var(--s-6))); overflow: hidden; }
-.hero-shot img { width: 1100px; max-width: none; }
-.cap { font-size: var(--text-xs); color: var(--muted); margin-top: var(--s-2); font-weight: 500; }
+/* Captures de l'app : barre et panneaux en contraste inverse (barre sombre sur le site clair, claire sur le site sombre).
+   Fichiers nommés d'après le thème d'AyBar ; .lt = site clair, .dk = site sombre. Les ombres de l'app sont retirées à la capture,
+   celle-ci suit la forme de l'image (coins, espace entre panneau et barre). */
+.hero-shot img, .shots img { filter: drop-shadow(0 2px 4px rgb(var(--shadow-rgb) / .10)) drop-shadow(0 20px 28px rgb(var(--shadow-rgb) / .22)); }
+.hero-shot { margin-top: var(--s-7); }
+.hero-shot img { width: 100%; }
+@media (max-width: 899px) { .hero-shot img { max-width: 574px; } .feat.wide .shots img { width: auto; } }
 
 /* Sections */
 section { padding-top: var(--s-9); }
@@ -119,16 +123,28 @@ section { padding-top: var(--s-9); }
 .feat { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-7); align-items: start;
   padding: var(--s-8) 0; border-top: 1px solid var(--line); }
 .feat:first-of-type { margin-top: var(--s-7); }
+.feat.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .feat.flip > .txt { order: 2; } .feat.flip > .shots { order: 1; }
 .feat h3 { font-size: var(--title-lg); }
 .feat ul { list-style: none; padding: 0; margin-top: var(--s-5); }
 .feat li { padding: var(--s-3) 0; border-top: 1px solid var(--line); }
 .feat li:first-child { border-top: 0; padding-top: 0; }
 .feat li b { font-weight: 600; }
-.shots { display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: flex-end; }
+.shots { display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: flex-end; container-type: inline-size; }
 .shots.right { justify-content: flex-end; }
 .shots figure { margin: 0; min-width: 0; max-width: 100%; }
-.shots img { border-radius: var(--r-card); }
+/* deux panneaux côte à côte (réduits), l'agenda en dessous sur toute la largeur */
+.shots.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+.shots.grid .span { grid-column: 1 / -1; }
+.shots.grid img { width: 100%; }
+@container (max-width: 599px) { .shots.grid > figure { grid-column: 1 / -1; } .shots.grid img { width: auto; } }
+/* sur téléphone, l'agenda (792 px de large) deviendrait illisible : les notes et les tâches suffisent */
+@container (max-width: 520px) { .shots.grid > .span { display: none; } }
+/* personnalisation : la galerie et la barre entière demandent toute la largeur */
+.feat.wide { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+.feat.wide .txt { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-7); }
+.feat.wide .txt ul { margin-top: 0; }
+.feat.wide .shots img { width: 100%; }
 kbd { font: 600 12px/1 var(--font-text); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-xs); padding: 2px 6px; }
 code { font-size: .92em; background: var(--sunk); padding: 1px 5px; border-radius: var(--r-xs); }
 
@@ -169,7 +185,7 @@ td.w { color: var(--muted); font-size: var(--text-sm); }
 .ss .b { padding: 12px 14px; color: var(--muted); }
 .ss .b u { color: var(--ink); text-underline-offset: 3px; }
 .links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin-top: var(--s-4); font-weight: 600; font-size: var(--text-sm); }
-.links a { display: inline-flex; align-items: center; gap: 6px; }
+.links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
 
 /* Vie privée */
 .facts { list-style: none; padding: 0; margin-top: var(--s-6); max-width: 75ch; }
@@ -180,7 +196,8 @@ footer { margin-top: var(--s-9); border-top: 1px solid var(--line); padding: var
 footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-5); }
 footer .who { display: flex; gap: 12px; align-items: center; color: var(--ink); font-weight: 500; }
 footer .who img { width: 28px; height: 28px; }
-footer nav { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
+footer nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
 footer p { margin-top: var(--s-4); max-width: 80ch; }
 
 /* La barre du site : posée en bas, comme AyBar */
@@ -191,32 +208,32 @@ footer p { margin-top: var(--s-4); max-width: 80ch; }
 .dock .home { display: flex; align-items: center; padding: 6px; border-radius: var(--r-ctl); }
 .dock .home img { width: 32px; height: 32px; }
 .dock nav { display: flex; gap: 2px; margin-left: var(--s-2); }
-.dock nav a { position: relative; color: var(--muted); text-decoration: none; font-weight: 500; font-size: 14px; padding: 10px 12px; border-radius: var(--r-ctl); transition: background-color var(--dur-fast), color var(--dur-fast); }
+.dock nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; font-weight: 500; font-size: 14px; padding: 10px 12px; border-radius: var(--r-ctl); transition: background-color var(--dur-fast), color var(--dur-fast); }
 .dock nav a:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
 .dock nav a[aria-current="true"] { color: var(--ink); }
 /* la barre corail sous la section affichée : 16 × 3 px, collée au bord, sans animation */
-.dock nav a[aria-current="true"]::after { content: ''; position: absolute; left: 50%; bottom: -9px; width: 16px; height: 3px; margin-left: -8px; border-radius: 2px; background: var(--accent); }
+.dock nav a[aria-current="true"]::after { content: ''; position: absolute; left: 50%; bottom: -10px; width: 16px; height: 3px; margin-left: -8px; border-radius: 2px; background: var(--accent); }
 .dock .sp { flex: 1; }
 .dock .ver { font-size: var(--text-xs); color: var(--muted); font-weight: 500; margin-right: var(--s-2); }
 .short { display: none; }
 
 @media (max-width: 1023px) {
-  .feat { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); padding: var(--s-7) 0; }
+  .feat, .feat.flip { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); padding: var(--s-7) 0; }
   .feat.flip > .txt { order: 0; } .feat.flip > .shots { order: 1; }
   .shots.right { justify-content: flex-start; }
   .boxes { grid-template-columns: minmax(0, 1fr); }
   .dock .ver { display: none; }
+  .long { display: none; } .short { display: inline; }
+  .feat.wide .txt { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .feat.wide .txt ul { margin-top: var(--s-5); }
 }
 @media (max-width: 767px) {
   .wrap { padding: 0 var(--s-4); }
   .hero { padding-top: var(--s-7); }
   .brand { margin-bottom: var(--s-7); }
-  .hero-shot { margin-right: calc(-1 * var(--s-4)); }
-  .hero-shot img { width: 760px; }
   section { padding-top: var(--s-8); }
   .dock nav { display: none; }
   .rel { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
-  .long { display: none; } .short { display: inline; }
   .box { padding: var(--s-5); }
   table { min-width: 0; }
   thead { display: none; }

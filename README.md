@@ -6,4 +6,4 @@ HTML, CSS et JavaScript sans framework ni étape de build. Le seul appel réseau
 
 Pour l'ouvrir en local : `python3 -m http.server` dans ce dossier, puis http://localhost:8000.
 
-Les captures viennent de l'app en mode simulé (`AYBAR_FAKE=1`, données fictives). Polices sous licence SIL OFL (voir `fonts/`), icônes Phosphor (MIT).
+Les captures viennent de l'app en mode simulé (`AYBAR_FAKE=1`, données fictives), prises à l'échelle 2 (`--force-device-scale-factor=2`) et en 1x, en webp sans perte. Elles sont en contraste inverse : la barre sombre sur le site clair, la barre claire sur le site sombre (fichiers nommés d'après le thème d'AyBar). Polices sous licence SIL OFL (voir `fonts/`), icônes Phosphor (MIT).
