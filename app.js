@@ -1,0 +1,105 @@
+'use strict';
+// Seul appel réseau du site : l'API publique de GitHub (dernière version et notes de version).
+const API = 'https://api.github.com/repos/aymanmechal/AyBar/releases';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const dateFr = (iso) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+// ---------- Thème : suit Windows / le système, ou le choix fait ici (gardé) ----------
+const root = document.documentElement;
+const media = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : media.matches;
+function drawTheme() {
+  const b = $('#theme');
+  b.setAttribute('aria-pressed', String(isDark()));
+  b.setAttribute('aria-label', isDark() ? 'Passer en clair' : 'Passer en sombre');
+  b.title = b.getAttribute('aria-label');
+}
+$('#theme').addEventListener('click', () => {
+  root.dataset.theme = isDark() ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+  drawTheme();
+});
+media.addEventListener('change', drawTheme);
+drawTheme();
+
+// ---------- Section affichée : barre corail sous son lien dans la barre ----------
+const links = $$('.dock nav a');
+const spy = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (!e.isIntersecting) continue;
+    for (const a of links) {
+      if (a.hash === '#' + e.target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    }
+  }
+}, { rootMargin: '-45% 0px -50% 0px' });
+for (const a of links) { const s = $(a.hash); if (s) spy.observe(s); }
+
+// ---------- Dernière version : lien direct vers l'installeur ----------
+async function getJson(url) {
+  const r = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+
+async function loadLatest() {
+  const metas = $$('[data-dl-meta]');
+  try {
+    const rel = await getJson(API + '/latest');
+    const exe = (rel.assets || []).find((a) => /^AyBar-Setup-.*\.exe$/i.test(a.name));
+    if (!exe) throw new Error('pas d’installeur');
+    const ver = String(rel.tag_name || '').replace(/^v/, '');
+    for (const a of $$('[data-dl]')) { a.href = exe.browser_download_url; a.dataset.file = exe.name; a.removeAttribute('aria-busy'); }
+    const mb = Math.round(exe.size / 1e6);
+    for (const m of metas) {
+      m.classList.remove('err');
+      m.replaceChildren(el('b', '', 'Version ' + ver), document.createTextNode(' · ' + dateFr(rel.published_at) + ' · ' + exe.name + (mb ? ' · ' + mb + ' Mo' : '')));
+    }
+    $('#dock-ver').textContent = 'v' + ver;
+    for (const s of $$('[data-ver]')) s.textContent = ver;
+  } catch (e) {
+    // Le lien reste sur la page des versions de GitHub
+    for (const a of $$('[data-dl]')) a.removeAttribute('aria-busy');
+    for (const m of metas) { m.classList.add('err'); m.textContent = 'Version introuvable pour l’instant. Le bouton ouvre la page des versions sur GitHub.'; }
+  }
+}
+
+// ---------- Nouveautés : notes des dernières versions, en DOM sûr (textContent) ----------
+// Une note GitHub d'AyBar : « Publiée le … », des lignes « - … », puis une ligne « Installe … ».
+function parseNotes(body) {
+  const items = [];
+  for (const raw of String(body || '').split(/\r?\n/)) {
+    const m = raw.match(/^\s*[-*]\s+(.+)/);
+    if (m) items.push(m[1].replace(/\*\*|__|`/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').trim());
+  }
+  return items;
+}
+
+async function loadNews() {
+  const box = $('#rel-list');
+  const state = (title, text) => { const s = el('div', 'state'); s.setAttribute('role', 'status'); s.append(el('b', '', title), el('span', '', text)); box.replaceChildren(s); };
+  try {
+    const list = (await getJson(API + '?per_page=6')).filter((r) => !r.draft && !r.prerelease).slice(0, 4);
+    const rows = list.map((r) => {
+      const items = parseNotes(r.body);
+      if (!items.length) return null;
+      const row = el('article', 'rel');
+      const head = el('div');
+      const h = el('h3', 'num', String(r.tag_name || '').replace(/^v/, ''));
+      head.append(h, el('div', 'd', dateFr(r.published_at)));
+      const ul = el('ul');
+      for (const t of items) ul.append(el('li', '', t));
+      row.append(head, ul);
+      return row;
+    }).filter(Boolean);
+    if (!rows.length) return state('Pas encore de notes', 'Les prochaines versions apparaîtront ici.');
+    box.replaceChildren(...rows);
+    box.removeAttribute('aria-busy');
+  } catch (e) {
+    state('Nouveautés indisponibles', 'GitHub ne répond pas pour l’instant. Toutes les notes sont sur la page des versions.');
+  }
+}
+
+loadLatest();
+loadNews();

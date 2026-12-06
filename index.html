@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AyBar — un dock à la place de la barre des tâches de Windows</title>
+<meta name="description" content="AyBar remplace la barre des tâches de Windows par un dock : tes apps à gauche, plus de 40 widgets, un panneau derrière chacun. Gratuit, sans compte, tout reste sur ton PC.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; img-src 'self'; style-src 'self'; script-src 'self' 'sha256-wsmnxD6kqdZZ/V2wQ85d92sMux2lvh7NN1y5/Y5SS5c='; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBE2D3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1512" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="canonical" href="https://aymanmechal.github.io/aybar-site/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="AyBar">
+<meta property="og:title" content="AyBar — un dock à la place de la barre des tâches de Windows">
+<meta property="og:description" content="Tes apps à gauche, plus de 40 widgets, un panneau derrière chacun. Tout reste sur ton PC.">
+<meta property="og:url" content="https://aymanmechal.github.io/aybar-site/">
+<meta property="og:image" content="https://aymanmechal.github.io/aybar-site/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AyBar : le logo, le nom et la barre posée en bas d'un écran pêche">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/BricolageGrotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<main id="main">
+<header class="hero wrap">
+  <div class="brand">
+    <img class="sign" src="img/logo.svg" width="36" height="36" alt="">
+    <img class="lt" src="img/wordmark.svg" width="93" height="30" alt="AyBar">
+    <img class="dk" src="img/wordmark-on-dark.svg" width="93" height="30" alt="AyBar">
+  </div>
+  <h1>La barre des tâches, refaite en dock.</h1>
+  <p class="lede">AyBar remplace la barre des tâches de Windows. <strong>Tes apps à gauche, plus de 40 widgets au choix, un panneau derrière chacun.</strong> Les limites de Claude et ChatGPT, ta musique, ton temps d'écran. Tout reste sur ton PC.</p>
+  <div class="get">
+    <a class="btn primary big" id="dl-hero" href="https://github.com/aymanmechal/AyBar/releases/latest" data-dl aria-busy="true"><svg class="i" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></svg>Télécharger pour Windows</a>
+    <p class="dl-meta" data-dl-meta aria-live="polite"><span class="sk" aria-hidden="true"></span><span class="vh">Recherche de la dernière version…</span></p>
+  </div>
+  <p class="small">Gratuit et open source. Sans compte, sans droits administrateur. La barre de Windows revient telle quelle quand tu quittes AyBar.</p>
+  <figure class="hero-shot">
+    <img class="lt" src="img/shots/hero-light.webp" width="1300" height="680" alt="La barre AyBar en bas de l'écran, panneau Claude ouvert : session à 42 %, semaine à 63 %" fetchpriority="high" decoding="async"><img class="dk" src="img/shots/hero-dark.webp" width="1300" height="680" alt="La barre AyBar en bas de l'écran, panneau Claude ouvert : session à 42 %, semaine à 63 %" fetchpriority="high" decoding="async">
+    <figcaption class="cap">Capture de l'app en mode simulé, données fictives.</figcaption>
+  </figure>
+</header>
+
+<section id="fonctions" class="wrap" aria-labelledby="t-fonctions">
+  <div class="sec-h">
+    <h2 id="t-fonctions">Ce que fait la barre</h2>
+    <p>Chaque tuile ouvre un panneau. Tu gardes celles qui te servent, tu retires les autres. Toutes les captures viennent de l'app, en mode simulé.</p>
+  </div>
+  <article class="feat" id="f-apps">
+  <div class="txt"><h3>Tes apps, comme dans la barre de Windows</h3><ul><li>Les apps épinglées dans la barre de Windows sont reprises toutes seules, y compris celles du Microsoft Store.</li><li>Au survol, un aperçu en direct de chaque fenêtre, avec réduire, agrandir et fermer.</li><li>Maintiens une app sur une autre pour créer un dossier. Il prend la couleur que tu choisis.</li><li>Clic droit : fichiers récents de l'app, fenêtre privée pour les navigateurs, forcer l'arrêt.</li><li>Une app qui demande ton attention rebondit jusqu'à ce que tu l'ouvres.</li></ul></div>
+  <div class="shots right"><figure><img class="lt" src="img/shots/apps-light.webp" width="880" height="80" alt="Le côté gauche de la barre AyBar : Démarrer, Recherche, Vue des tâches et les apps épinglées" loading="lazy" decoding="async"><img class="dk" src="img/shots/apps-dark.webp" width="880" height="80" alt="Le côté gauche de la barre AyBar : Démarrer, Recherche, Vue des tâches et les apps épinglées" loading="lazy" decoding="async"></figure></div>
+</article><article class="feat flip" id="f-ia">
+  <div class="txt"><h3>Tes limites Claude, ChatGPT, Gemini et Cursor</h3><ul><li><b>Claude</b> : session de 5 h, semaine, Opus et Sonnet, pour plusieurs comptes. L'heure exacte du retour, et quand tu atteindras la limite à ce rythme.</li><li><b>ChatGPT</b> : session et semaine, lues dans les journaux de Codex CLI, sans appel réseau.</li><li><b>Gemini</b> (comptes Workspace et Code Assist) et <b>Cursor</b> : une tuile chacun.</li><li>Un chat Claude dans le panneau, avec ton compte Claude Code.</li><li>Il te manque Claude Code, Gemini CLI ou Codex CLI ? Il s'installe en un clic, sans droits administrateur.</li></ul></div>
+  <div class="shots"><figure><img class="lt" src="img/shots/claude-light.webp" width="473" height="622" alt="Panneau Claude : deux comptes, session de 5 h à 42 %, semaine à 63 %, heure de retour" loading="lazy" decoding="async"><img class="dk" src="img/shots/claude-dark.webp" width="473" height="622" alt="Panneau Claude : deux comptes, session de 5 h à 42 %, semaine à 63 %, heure de retour" loading="lazy" decoding="async"></figure></div>
+</article><article class="feat" id="f-media">
+  <div class="txt"><h3>La musique, sans changer de fenêtre</h3><ul><li>Pochette, barre de lecture et commandes pour ce qui joue, dans une app ou un navigateur.</li><li>La molette sur la tuile règle le volume de l'app qui joue. Le clic du milieu la coupe.</li><li>En appel Discord : qui parle, couper le micro ou le son, volume par personne, quitter le salon.</li></ul></div>
+  <div class="shots right"><figure><img class="lt" src="img/shots/media-light.webp" width="385" height="622" alt="Panneau Lecture en cours : sources Spotify, Chrome, Edge et VLC, volume de l'app" loading="lazy" decoding="async"><img class="dk" src="img/shots/media-dark.webp" width="385" height="622" alt="Panneau Lecture en cours : sources Spotify, Chrome, Edge et VLC, volume de l'app" loading="lazy" decoding="async"></figure></div>
+</article><article class="feat flip" id="f-notes">
+  <div class="txt"><h3>Notes, tâches et agenda</h3><ul><li>Les notes sont enregistrées à chaque touche, avec une copie <code>.md</code> dans le dossier de ton choix. Un onglet Dessin en plus.</li><li>Les tâches ont une échéance, une heure et trois priorités. La prochaine se coche depuis la barre.</li><li>L'agenda relie Google, iCloud ou Outlook en 3 étapes : événements répétés, anniversaires, rappel 10 min avant.</li></ul></div>
+  <div class="shots"><figure><img class="lt" src="img/shots/notes-light.webp" width="451" height="483" alt="Panneau Notes avec une liste de courses" loading="lazy" decoding="async"><img class="dk" src="img/shots/notes-dark.webp" width="451" height="483" alt="Panneau Notes avec une liste de courses" loading="lazy" decoding="async"></figure><figure><img class="lt" src="img/shots/todos-light.webp" width="451" height="416" alt="Panneau Tâches : trois tâches, dont une urgente pour aujourd'hui à 18:00" loading="lazy" decoding="async"><img class="dk" src="img/shots/todos-dark.webp" width="451" height="416" alt="Panneau Tâches : trois tâches, dont une urgente pour aujourd'hui à 18:00" loading="lazy" decoding="async"></figure><figure><img class="lt" src="img/shots/agenda-light.webp" width="828" height="551" alt="Panneau Agenda : le mois de décembre et la journée en cours" loading="lazy" decoding="async"><img class="dk" src="img/shots/agenda-dark.webp" width="828" height="551" alt="Panneau Agenda : le mois de décembre et la journée en cours" loading="lazy" decoding="async"></figure></div>
+</article><article class="feat" id="f-systeme">
+  <div class="txt"><h3>Le coin système</h3><ul><li>Son : sortie, micro et volume app par app, avec les niveaux en direct.</li><li>Réseau : débit en direct, test de débit en 10 s quand tu cliques. Tes adresses IP restent masquées, pratique en stream.</li><li>Bluetooth : tes appareils et leur batterie. Wi-Fi et Bluetooth se coupent en un clic.</li><li>Les icônes cachées (<kbd>^</kbd>) et la langue du clavier sont là aussi.</li></ul></div>
+  <div class="shots right"><figure><img class="lt" src="img/shots/status-light.webp" width="451" height="606" alt="Panneau Son : sortie, micro et volume de Discord, Chrome, Spotify et Edge" loading="lazy" decoding="async"><img class="dk" src="img/shots/status-dark.webp" width="451" height="606" alt="Panneau Son : sortie, micro et volume de Discord, Chrome, Spotify et Edge" loading="lazy" decoding="async"></figure><figure><img class="lt" src="img/shots/network-light.webp" width="410" height="622" alt="Panneau Réseau : débit en direct, Bluetooth, test de débit, adresses IP masquées" loading="lazy" decoding="async"><img class="dk" src="img/shots/network-dark.webp" width="410" height="622" alt="Panneau Réseau : débit en direct, Bluetooth, test de débit, adresses IP masquées" loading="lazy" decoding="async"></figure></div>
+</article><article class="feat flip" id="f-temps">
+  <div class="txt"><h3>Ton temps d'écran</h3><ul><li>L'app au premier plan est comptée toutes les 5 s. Rien n'est compté après 5 min sans souris ni clavier, ni quand la session est verrouillée.</li><li>Par app, par heure et sur 7 jours, avec des catégories et des limites douces.</li><li>« Ma journée se termine à » : tes soirées après minuit comptent pour la veille.</li></ul></div>
+  <div class="shots"><figure><img class="lt" src="img/shots/screentime-light.webp" width="454" height="622" alt="Panneau Temps d'écran : 1 h 33 aujourd'hui, moyenne de 6 h 13 par jour, Visual Studio Code en tête" loading="lazy" decoding="async"><img class="dk" src="img/shots/screentime-dark.webp" width="454" height="622" alt="Panneau Temps d'écran : 1 h 33 aujourd'hui, moyenne de 6 h 13 par jour, Visual Studio Code en tête" loading="lazy" decoding="async"></figure></div>
+</article><article class="feat" id="f-perso">
+  <div class="txt"><h3>Ta barre, à ta façon</h3><ul><li>Clic droit sur la barre, puis « Personnaliser le dock… » : glisse les widgets dedans et dehors.</li><li>9 styles, dont Ay par défaut, chacun en clair et en sombre. 3 tailles, en bas ou en haut de l'écran.</li><li>Enregistre une barre sous un nom (« Jeu », « Travail ») et partage-la dans un fichier <code>.aybar</code>.</li></ul></div>
+  <div class="shots right"><figure><img class="lt" src="img/shots/edit-light.webp" width="655" height="577" alt="Mode personnalisation : la galerie de widgets au-dessus de la barre" loading="lazy" decoding="async"><img class="dk" src="img/shots/edit-dark.webp" width="655" height="577" alt="Mode personnalisation : la galerie de widgets au-dessus de la barre" loading="lazy" decoding="async"></figure></div>
+</article><article class="feat flip" id="f-jeu">
+  <div class="txt"><h3>Un écran, une barre. Et les jeux.</h3><ul><li>Chaque écran a sa barre, avec ses fenêtres et sa propre liste de widgets. « Copier la barre de… » reprend celle d'un autre écran.</li><li>En plein écran, la barre se range et dort à environ 0,1 % du processeur. Les minuteurs et les rappels sonnent quand même.</li><li>Trois modes, Global, Dev et Jeu, gardent chacun leurs widgets et leurs réglages d'énergie.</li><li>Boost : plan Performances élevées, mode Jeu de Windows, apps de fond fermées. Tout revient comme avant quand tu l'arrêtes.</li></ul></div>
+  <div class="shots"><figure><img class="lt" src="img/shots/settings-light.webp" width="454" height="622" alt="Réglages : modes Global, Dev et Jeu, et les 9 styles" loading="lazy" decoding="async"><img class="dk" src="img/shots/settings-dark.webp" width="454" height="622" alt="Réglages : modes Global, Dev et Jeu, et les 9 styles" loading="lazy" decoding="async"></figure></div>
+</article>
+</section>
+
+<section id="cout" class="wrap" aria-labelledby="t-cout">
+  <div class="sec-h">
+    <h2 id="t-cout">Ce que ça coûte</h2>
+    <p>Mesures relevées, avec le lieu et la date. Quand un jeu passe en plein écran, la barre se range et dort.</p>
+  </div>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="t-cout">
+    <table>
+      <thead><tr><th scope="col">Mesure</th><th scope="col">Valeur</th><th scope="col">Où et quand</th></tr></thead>
+      <tbody><tr><th scope="row">Barre affichée, au repos</th><td class="v num">~0,6–1 % CPU, ~85 Mo</td><td class="w">Windows 11, mémoire privée comme dans le Gestionnaire des tâches</td></tr><tr><th scope="row">Mode Éco (auto sur PC de 8 Go ou moins, ou sur batterie)</th><td class="v num">~0,2 % CPU, ~70 Mo</td><td class="w">Windows 11</td></tr><tr><th scope="row">Jeu en plein écran, barre rangée ou session verrouillée</th><td class="v num">~0,1 % CPU, mémoire rendue</td><td class="w">Windows 11</td></tr><tr><th scope="row">Clic sur une tuile → son panneau à l'écran</th><td class="v num">51 ms au pire sur 30 panneaux</td><td class="w">Linux en mode simulé, Xvfb, rendu logiciel, 2 déc. 2026</td></tr><tr><th scope="row">Mémoire, tous les processus Electron</th><td class="v num">~210 Mo (PSS, 7 processus)</td><td class="w">même relevé Linux, 40 s après le lancement, 1er déc. 2026</td></tr></tbody>
+    </table>
+  </div>
+  <p class="note">Les chiffres Linux viennent du mode simulé : ils servent à suivre les régressions, pas à promettre un résultat sur ton PC.</p>
+</section>
+
+<section id="nouveautes" class="wrap" aria-labelledby="t-nouveautes">
+  <div class="sec-h">
+    <h2 id="t-nouveautes">Nouveautés</h2>
+    <p>Les dernières versions, lues sur GitHub. AyBar se met à jour tout seul, jamais pendant un jeu.</p>
+  </div>
+  <div class="rel-list" id="rel-list" aria-busy="true" aria-live="polite">
+    <div class="rel sk-rel" aria-hidden="true"><div><span class="sk"></span></div><div><span class="sk"></span><span class="sk w80"></span></div></div>
+    <div class="rel sk-rel" aria-hidden="true"><div><span class="sk"></span></div><div><span class="sk"></span><span class="sk w60"></span></div></div>
+  </div>
+  <p class="links"><a href="https://github.com/aymanmechal/AyBar/releases">Toutes les versions <svg class="i" width="16" height="16" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></p>
+</section>
+
+<section id="installer" class="wrap" aria-labelledby="t-installer">
+  <div class="sec-h">
+    <h2 id="t-installer">Installer</h2>
+    <p>Un installeur pour ton compte Windows, sans droits administrateur.</p>
+  </div>
+  <ol class="steps">
+    <li><span>Télécharge <code>AyBar-Setup-<span data-ver>x.y.z</span>.exe</code> avec le bouton ci-dessous.</span></li>
+    <li><span>Lance-le. AyBar démarre et te pose trois questions : cacher la barre de Windows, quels widgets, démarrer avec Windows.</span></li>
+    <li><span>C'est tout. Les mises à jour se téléchargent en arrière-plan et s'installent quand tu n'es pas là, jamais pendant un jeu.</span></li>
+  </ol>
+  <div class="get">
+    <a class="btn primary big"  href="https://github.com/aymanmechal/AyBar/releases/latest" data-dl aria-busy="true"><svg class="i" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></svg>Télécharger pour Windows</a>
+    <p class="dl-meta" data-dl-meta aria-live="polite"><span class="sk" aria-hidden="true"></span></p>
+  </div>
+  <div class="boxes">
+    <div class="box">
+      <h3><svg class="i" width="22" height="22" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M120,136V96a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm8,48a12,12,0,1,0-12-12A12,12,0,0,0,128,184ZM224,56v56c0,52.72-25.52,84.67-46.93,102.19-23.06,18.86-46,25.27-47,25.53a8,8,0,0,1-4.2,0c-1-.26-23.91-6.67-47-25.53C57.52,196.67,32,164.72,32,112V56A16,16,0,0,1,48,40H208A16,16,0,0,1,224,56Zm-16,0L48,56l0,56c0,37.3,13.82,67.51,41.07,89.81A128.25,128.25,0,0,0,128,223.62a129.3,129.3,0,0,0,39.41-22.2C194.34,179.16,208,149.07,208,112Z"/></svg>Si Windows affiche un avertissement</h3>
+      <p>AyBar n'est pas encore signé. Au premier lancement, SmartScreen peut bloquer l'installeur :</p>
+      <div class="ss" aria-hidden="true"><div class="t">Windows a protégé votre ordinateur</div><div class="b"><u>Informations complémentaires</u> &nbsp;→&nbsp; Exécuter quand même</div></div>
+      <ol>
+        <li>Clique sur « Informations complémentaires ».</li>
+        <li>Clique sur « Exécuter quand même ».</li>
+      </ol>
+      <p class="muted">Le code est public sur GitHub. L'installeur y est construit à chaque version.</p>
+    </div>
+    <div class="box">
+      <h3><svg class="i" width="22" height="22" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M229,214.25A8,8,0,0,1,217.76,213C216.39,211.27,184,169.86,184,88A56,56,0,0,0,72,88c0,81.86-32.37,123.27-33.75,125a8,8,0,0,1-12.51-10c.15-.2,7.69-9.9,15.13-28.74C47.77,156.8,56,127.64,56,88a72,72,0,0,1,144,0c0,39.64,8.23,68.8,15.13,86.28,7.48,18.94,15.06,28.64,15.14,28.74A8,8,0,0,1,229,214.25ZM100,88a12,12,0,1,0,12,12A12,12,0,0,0,100,88Zm68,12a12,12,0,1,0-12,12A12,12,0,0,0,168,100ZM99.58,128.84a8,8,0,0,0-7.15,14.31l32,16a7.94,7.94,0,0,0,7.15,0l32-16a8,8,0,0,0-7.16-14.31L128,143.05ZM128,176a54.07,54.07,0,0,0-47,28.11,8,8,0,1,0,14,7.78,37.35,37.35,0,0,1,66,0,8,8,0,0,0,14-7.78A54.07,54.07,0,0,0,128,176Z"/></svg>Linux, en aperçu</h3>
+      <p>Une AppImage et un paquet <code>.deb</code> sont joints à chaque version. Ils n'ont pas encore été testés dans une vraie session de bureau. X11 seulement.</p>
+      <p class="links"><a href="https://github.com/aymanmechal/AyBar/releases/latest">Fichiers de la dernière version <svg class="i" width="16" height="16" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></p>
+    </div>
+  </div>
+  <p class="note">Pour quitter : Réglages → Quitter AyBar, ou l'icône AyBar dans la zone de notification. Pour désinstaller : Paramètres de Windows, comme n'importe quelle app. Ta barre des tâches revient et AyBar ne démarre plus avec Windows.</p>
+</section>
+
+<section id="vie-privee" class="wrap" aria-labelledby="t-vie-privee">
+  <div class="sec-h">
+    <h2 id="t-vie-privee">Vie privée</h2>
+    <p>Pas de compte. Pas de statistiques d'usage.</p>
+  </div>
+  <ul class="facts">
+    <li>Réglages, tâches, notes, événements et temps d'écran restent dans <code>%APPDATA%\aybar</code>, sur ton PC.</li>
+    <li>Les connexions aux IA sont lues dans les fichiers de leurs propres outils. Elles ne sont jamais copiées ni modifiées.</li>
+    <li>Le jeton du vocal Discord est chiffré avec ta clé d'utilisateur Windows.</li>
+    <li>Tous les appels réseau : la météo (Open-Meteo), tes liens iCal, les limites de chaque IA, les mises à jour sur GitHub.</li>
+  </ul>
+</section>
+</main>
+
+<footer class="wrap">
+  <div class="row">
+    <div class="who"><img src="img/logo.svg" width="28" height="28" alt="">AyBar, fait par Ayman.</div>
+    <nav aria-label="Liens">
+      <a href="https://github.com/aymanmechal/AyBar"><svg class="i" width="16" height="16" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg> Code sur GitHub</a>
+      <a href="https://github.com/aymanmechal/AyBar/releases">Versions</a>
+      <a href="https://github.com/aymanmechal/AyBar/issues">Signaler un problème</a>
+    </nav>
+  </div>
+  <p>Polices : Bricolage Grotesque et Instrument Sans, sous licence SIL Open Font License (<a href="fonts/OFL-bricolagegrotesque.txt">Bricolage</a>, <a href="fonts/OFL-instrumentsans.txt">Instrument</a>). Icônes : Phosphor (MIT). Windows est une marque de Microsoft. AyBar n'est pas affilié à Microsoft.</p>
+</footer>
+
+<div class="dock" role="navigation" aria-label="Sections">
+  <a class="home" href="#main" aria-label="Haut de la page"><img src="img/logo.svg" width="32" height="32" alt=""></a>
+  <nav><a href="#fonctions">Fonctions</a><a href="#cout">Ce que ça coûte</a><a href="#nouveautes">Nouveautés</a><a href="#installer">Installer</a><a href="#vie-privee">Vie privée</a></nav>
+  <span class="sp"></span>
+  <span class="ver num" id="dock-ver"></span>
+  <button class="btn quiet" id="theme" type="button" aria-pressed="false" aria-label="Changer de thème"><span class="sun"><svg class="i" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg></span><span class="moon"><svg class="i" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg></span></button>
+  <a class="btn primary"  href="https://github.com/aymanmechal/AyBar/releases/latest" data-dl aria-busy="true"><svg class="i" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></svg><span class="long">Télécharger pour Windows</span><span class="short">Télécharger</span></a>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
