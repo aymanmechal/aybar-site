@@ -8,23 +8,26 @@ const EN = document.documentElement.lang === 'en'; // i18n.js passe la page en a
 const tr = (fr, en) => (EN ? en : fr);
 const dateFr = (iso) => new Date(iso).toLocaleDateString(tr('fr-FR', 'en-US'), { day: 'numeric', month: 'long', year: 'numeric' });
 
-// ---------- Thème : suit Windows / le système, ou le choix fait ici (gardé) ----------
+// ---------- Thème : auto (suit le thème de Windows / du système), clair ou sombre ----------
 const root = document.documentElement;
-const media = matchMedia('(prefers-color-scheme: dark)');
-const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : media.matches;
-function drawTheme() {
+const MODES = ['auto', 'light', 'dark'];
+const LABELS = {
+  auto: tr('Thème : automatique, suit le PC', 'Theme: automatic, follows your PC'),
+  light: tr('Thème : clair', 'Theme: light'),
+  dark: tr('Thème : sombre', 'Theme: dark'),
+};
+let mode = root.dataset.theme || 'auto';
+function setMode(m) {
+  mode = m;
+  if (m === 'auto') delete root.dataset.theme; else root.dataset.theme = m;
+  try { m === 'auto' ? localStorage.removeItem('theme') : localStorage.setItem('theme', m); } catch {}
   const b = $('#theme');
-  b.setAttribute('aria-pressed', String(isDark()));
-  b.setAttribute('aria-label', isDark() ? tr('Passer en clair', 'Switch to light') : tr('Passer en sombre', 'Switch to dark'));
-  b.title = b.getAttribute('aria-label');
+  b.dataset.mode = m;
+  b.setAttribute('aria-label', LABELS[m]);
+  b.title = LABELS[m];
 }
-$('#theme').addEventListener('click', () => {
-  root.dataset.theme = isDark() ? 'light' : 'dark';
-  try { localStorage.setItem('theme', root.dataset.theme); } catch {}
-  drawTheme();
-});
-media.addEventListener('change', drawTheme);
-drawTheme();
+$('#theme').addEventListener('click', () => setMode(MODES[(MODES.indexOf(mode) + 1) % 3]));
+setMode(mode);
 
 // ---------- Section affichée : barre corail sous son lien dans la barre ----------
 const links = $$('.dock nav a');

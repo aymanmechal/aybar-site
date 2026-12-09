@@ -249,8 +249,8 @@ footer p { margin-top: var(--s-4); max-width: 80ch; }
 
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sk.w80 { width: 80%; } .sk.w60 { width: 60%; }
-#theme .sun, #theme[aria-pressed="true"] .moon { display: none; }
-#theme[aria-pressed="true"] .sun { display: contents; }
+#theme > span { display: none; }
+#theme:not([data-mode]) .auto, #theme[data-mode="auto"] .auto, #theme[data-mode="light"] .sun, #theme[data-mode="dark"] .moon { display: contents; }
 
 .hero-video { margin-top: var(--s-7); }
 .hero-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; background: #1C1512;
