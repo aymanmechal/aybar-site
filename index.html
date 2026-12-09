@@ -1,217 +1,208 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>AyBar : la barre des tâches de Windows, avec Discord, Spotify et le foot</title>
-<meta name="description" content="AyBar remplace la barre des tâches de Windows. Coupe ton micro Discord, change de musique, suis le score du match, lance tes raccourcis. Gratuit, sans compte, en français.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; img-src 'self'; style-src 'self'; script-src 'self' 'sha256-wsmnxD6kqdZZ/V2wQ85d92sMux2lvh7NN1y5/Y5SS5c='; font-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FBE2D3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1C1512" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="img/logo.svg" type="image/svg+xml">
-<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="canonical" href="https://aymanmechal.github.io/aybar-site/">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:site_name" content="AyBar">
-<meta property="og:title" content="AyBar : la barre des tâches de Windows, avec Discord, Spotify et le foot">
-<meta property="og:description" content="Micro Discord, Spotify, score en direct et raccourcis, en bas de l'écran. Gratuit, sans compte, en français.">
-<meta property="og:url" content="https://aymanmechal.github.io/aybar-site/">
-<meta property="og:image" content="https://aymanmechal.github.io/aybar-site/img/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AyBar : le logo, le nom et la barre posée en bas d'un écran pêche">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/BricolageGrotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<meta content="AyBar remplace la barre des tâches de Windows. Coupe ton micro Discord, change de musique, suis le score du match, lance tes raccourcis. Gratuit, sans compte, en français." name="description"/>
+<meta content="default-src 'self'; connect-src https://api.github.com; img-src 'self'; style-src 'self'; script-src 'self' 'sha256-wsmnxD6kqdZZ/V2wQ85d92sMux2lvh7NN1y5/Y5SS5c='; font-src 'self'; base-uri 'none'; form-action 'none'" http-equiv="Content-Security-Policy"/>
+<meta content="light dark" name="color-scheme"/>
+<meta content="#FBE2D3" media="(prefers-color-scheme: light)" name="theme-color"/>
+<meta content="#1C1512" media="(prefers-color-scheme: dark)" name="theme-color"/>
+<link href="img/logo.svg" rel="icon" type="image/svg+xml"/>
+<link href="img/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="img/apple-touch-icon.png" rel="apple-touch-icon"/>
+<link href="https://aymanmechal.github.io/aybar-site/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="fr_FR" property="og:locale"/>
+<meta content="AyBar" property="og:site_name"/>
+<meta content="AyBar : la barre des tâches de Windows, avec Discord, Spotify et le foot" property="og:title"/>
+<meta content="Micro Discord, Spotify, score en direct et raccourcis, en bas de l'écran. Gratuit, sans compte, en français." property="og:description"/>
+<meta content="https://aymanmechal.github.io/aybar-site/" property="og:url"/>
+<meta content="https://aymanmechal.github.io/aybar-site/img/og.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="AyBar : le logo, le nom et la barre posée en bas d'un écran pêche" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link as="font" crossorigin="" href="fonts/BricolageGrotesque-latin.woff2" rel="preload" type="font/woff2"/>
+<link href="style.css" rel="stylesheet"/>
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<a class="skip" href="#main">Aller au contenu</a>
-
+<a class="skip" data-t="0" href="#main">Aller au contenu</a>
 <main id="main">
 <header class="hero wrap">
-  <div class="brand">
-    <img class="sign" src="img/logo.svg" width="36" height="36" alt="">
-    <img class="lt" src="img/wordmark.svg" width="93" height="30" alt="AyBar">
-    <img class="dk" src="img/wordmark-on-dark.svg" width="93" height="30" alt="AyBar">
-  </div>
-  <h1>Ton micro, ta musique et le score, en bas de l'écran.</h1>
-  <p class="lede">AyBar remplace la barre des tâches de Windows. <strong>Coupe ton micro Discord, change de morceau, suis le match, lance tes raccourcis.</strong> Sans quitter ton jeu ni changer de fenêtre.</p>
-  <div class="get">
-    <a class="btn primary big" id="dl-hero" href="https://github.com/aymanmechal/AyBar/releases/latest" data-dl aria-busy="true"><svg class="i" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></svg>Télécharger pour Windows</a>
-    <p class="dl-meta" data-dl-meta aria-live="polite"><span class="sk" aria-hidden="true"></span><span class="vh">Recherche de la dernière version…</span></p>
-  </div>
-  <ul class="strip" aria-label="En bref">
-    <li>Gratuit, code ouvert (MIT)</li><li>Sans compte</li><li>Sans droits administrateur</li><li>Tout en français</li><li>Aucune statistique d'usage</li>
-  </ul>
-  <figure class="hero-shot"><picture class="lt"><source media="(max-width: 899px)" srcset="img/shots/hero-m-dark.webp 1x, img/shots/hero-m-dark@2x.webp 2x" width="678" height="660"><img src="img/shots/hero-dark.webp" srcset="img/shots/hero-dark.webp 1x, img/shots/hero-dark@2x.webp 2x" width="1380" height="660" alt="La barre AyBar en bas de l'écran : apps, limites Claude, musique, tâches, horloge. Le panneau Claude est ouvert : session à 42 %, semaine à 63 %" loading="lazy" fetchpriority="high" decoding="async"></picture><picture class="dk"><source media="(max-width: 899px)" srcset="img/shots/hero-m-light.webp 1x, img/shots/hero-m-light@2x.webp 2x" width="678" height="660"><img src="img/shots/hero-light.webp" srcset="img/shots/hero-light.webp 1x, img/shots/hero-light@2x.webp 2x" width="1380" height="660" alt="La barre AyBar en bas de l'écran : apps, limites Claude, musique, tâches, horloge. Le panneau Claude est ouvert : session à 42 %, semaine à 63 %" loading="lazy" fetchpriority="high" decoding="async"></picture></figure>
+<div class="brand">
+<img alt="" class="sign" height="36" src="img/logo.svg" width="36"/>
+<img alt="AyBar" class="lt" height="30" src="img/wordmark.svg" width="93"/>
+<img alt="AyBar" class="dk" height="30" src="img/wordmark-on-dark.svg" width="93"/>
+</div>
+<h1 data-t="1">Ton micro, ta musique et le score, en bas de l'écran.</h1>
+<p class="lede" data-t="2">AyBar remplace la barre des tâches de Windows. <strong>Coupe ton micro Discord, change de morceau, suis le match, lance tes raccourcis.</strong> Sans quitter ton jeu ni changer de fenêtre.</p>
+<div class="get">
+<a aria-busy="true" class="btn primary big" data-dl="" data-t="3" href="https://github.com/aymanmechal/AyBar/releases/latest" id="dl-hero"><svg aria-hidden="true" class="i" fill="currentColor" focusable="false" height="20" viewbox="0 0 256 256" width="20"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"></path></svg>Télécharger pour Windows</a>
+<p aria-live="polite" class="dl-meta" data-dl-meta="" data-t="4"><span aria-hidden="true" class="sk"></span><span class="vh">Recherche de la dernière version…</span></p>
+</div>
+<ul aria-label="En bref" class="strip" data-tl="">
+<li data-t="5">Gratuit, code ouvert (MIT)</li><li data-t="6">Sans compte</li><li data-t="7">Sans droits administrateur</li><li data-t="8">Tout en français</li><li data-t="9">Aucune statistique d'usage</li>
+</ul>
+<figure class="hero-video"><video aria-label="Vidéo de présentation d'AyBar, sans son" data-tl="" height="1080" id="promo" loop="" muted="" playsinline="" poster="video/poster-fr.webp" preload="metadata" width="1920"></video></figure>
 </header>
-
-<section id="fonctions" class="wrap" aria-labelledby="t-fonctions">
-  <div class="sec-h">
-    <h2 id="t-fonctions">Ce qu'AyBar fait en plus</h2>
-    <p>Chaque tuile ouvre un panneau. Toutes les captures viennent de l'app, en mode simulé, avec des données fictives.</p>
-  </div>
-  <article class="feat" id="f-discord">
-  <div class="txt"><h3>Discord et Spotify, sans quitter ta partie</h3><ul><li><b>Discord vocal</b> : qui parle dans le salon, ton micro, la sourdine, le volume de chaque personne, quitter l'appel.</li><li>AyBar passe par la connexion locale officielle de Discord. Il faut créer une fois ta propre app Discord et coller son Client ID et son Secret. Le panneau te guide.</li><li><b>Mode Spotify</b> : grandes commandes, recherche, Titres likés, playlists épinglées qui se lancent en un clic. Sans compte développeur.</li><li>Pour tout ce qui joue, dans une app ou un navigateur : pochette, barre de lecture, commandes. La molette sur la tuile règle le volume.</li></ul></div>
-  <div class="shots right"><figure><picture class="lt"><img src="img/shots/media-dark.webp" srcset="img/shots/media-dark.webp 1x, img/shots/media-dark@2x.webp 2x" width="330" height="604" alt="Panneau Lecture en cours : une radio Lofi Girl dans Chrome, Spotify réduit en haut, et les autres sources : Edge, VLC et Firefox" loading="lazy" decoding="async"></picture><picture class="dk"><img src="img/shots/media-light.webp" srcset="img/shots/media-light.webp 1x, img/shots/media-light@2x.webp 2x" width="330" height="604" alt="Panneau Lecture en cours : une radio Lofi Girl dans Chrome, Spotify réduit en haut, et les autres sources : Edge, VLC et Firefox" loading="lazy" decoding="async"></picture></figure></div>
+<section aria-labelledby="t-fonctions" class="wrap" id="fonctions">
+<div class="sec-h">
+<h2 data-t="10" id="t-fonctions">Ce qu'AyBar fait en plus</h2>
+<p data-t="11">Chaque tuile ouvre un panneau. Les captures viennent de l'app. Les données personnelles y sont remplacées par des exemples.</p>
+</div>
+<article class="feat" id="f-discord">
+<div class="txt"><h3 data-t="12">Discord et Spotify, sans quitter ta partie</h3><ul><li data-t="13"><b>Discord vocal</b> : qui parle dans le salon, ton micro, la sourdine, le volume de chaque personne, quitter l'appel.</li><li data-t="14">AyBar passe par la connexion locale officielle de Discord. Il faut créer une fois ta propre app Discord et coller son Client ID et son Secret. Le panneau te guide.</li><li data-t="15"><b>Mode Spotify</b> : grandes commandes, recherche, Titres likés, playlists épinglées qui se lancent en un clic. Sans compte développeur.</li><li data-t="16">Pour tout ce qui joue, dans une app ou un navigateur : pochette, barre de lecture, commandes. La molette sur la tuile règle le volume.</li></ul></div>
+<div class="shots right"><figure><picture class="lt"><img alt="Panneau Lecture en cours : un morceau de Tchaïkovski sur Spotify, la barre de lecture, le volume et les playlists épinglées, dont Titres likés" decoding="async" height="604" loading="lazy" src="img/shots/media-dark.webp" srcset="img/shots/media-dark.webp 1x, img/shots/media-dark@2x.webp 2x" width="340"/></picture><picture class="dk"><img alt="Panneau Lecture en cours : un morceau de Tchaïkovski sur Spotify, la barre de lecture, le volume et les playlists épinglées, dont Titres likés" decoding="async" height="604" loading="lazy" src="img/shots/media-light.webp" srcset="img/shots/media-light.webp 1x, img/shots/media-light@2x.webp 2x" width="340"/></picture></figure></div>
 </article><article class="feat flip" id="f-foot">
-  <div class="txt"><h3>Le foot en direct, dans la barre</h3><ul><li>Le score et la minute s'affichent sur la tuile pendant le match. Le panneau donne les buteurs, les prochains matchs, les derniers résultats et le classement.</li><li>Rappel 30 min avant le coup d'envoi, notification à chaque but et au coup de sifflet final.</li><li>Anti-spoil : le score reste masqué tant que tu n'as pas cliqué sur « Voir le score ».</li><li>Les données viennent d'ESPN, sans compte. Pendant un match, elles sont relues toutes les 60 s.</li></ul></div>
-  <div class="shots"><figure><picture class="lt"><img src="img/shots/foot-dark.webp" srcset="img/shots/foot-dark.webp 1x, img/shots/foot-dark@2x.webp 2x" width="396" height="604" alt="Panneau Foot : Barcelona mène 1–0 contre l'Atlético à la 50e minute, puis les matchs à venir, les derniers résultats et le classement de la Liga" loading="lazy" decoding="async"></picture><picture class="dk"><img src="img/shots/foot-light.webp" srcset="img/shots/foot-light.webp 1x, img/shots/foot-light@2x.webp 2x" width="396" height="604" alt="Panneau Foot : Barcelona mène 1–0 contre l'Atlético à la 50e minute, puis les matchs à venir, les derniers résultats et le classement de la Liga" loading="lazy" decoding="async"></picture></figure></div>
+<div class="txt"><h3 data-t="17">Le foot en direct, dans la barre</h3><ul><li data-t="18">Le score et la minute s'affichent sur la tuile pendant le match. Le panneau donne les buteurs, les prochains matchs, les derniers résultats et le classement.</li><li data-t="19">Rappel 30 min avant le coup d'envoi, notification à chaque but et au coup de sifflet final.</li><li data-t="20">Anti-spoil : le score reste masqué tant que tu n'as pas cliqué sur « Voir le score ».</li><li data-t="21">Les données viennent d'ESPN, sans compte. Pendant un match, elles sont relues toutes les 60 s.</li></ul></div>
+<div class="shots"><figure><picture class="lt"><img alt="Panneau Foot : Barcelona mène 1–0 contre l'Atlético à la 50e minute, puis les matchs à venir, les derniers résultats et le classement de la Liga" decoding="async" height="604" loading="lazy" src="img/shots/foot-dark.webp" srcset="img/shots/foot-dark.webp 1x, img/shots/foot-dark@2x.webp 2x" width="396"/></picture><picture class="dk"><img alt="Panneau Foot : Barcelona mène 1–0 contre l'Atlético à la 50e minute, puis les matchs à venir, les derniers résultats et le classement de la Liga" decoding="async" height="604" loading="lazy" src="img/shots/foot-light.webp" srcset="img/shots/foot-light.webp 1x, img/shots/foot-light@2x.webp 2x" width="396"/></picture></figure></div>
 </article><article class="feat" id="f-deck">
-  <div class="txt"><h3>Des raccourcis façon Stream Deck</h3><ul><li>Une grille de boutons dans la barre, avec ton icône et ta couleur. Pas besoin de boîtier : les boutons sont à l'écran.</li><li>Un bouton peut ouvrir une app, un fichier ou un lien, appuyer sur un raccourci clavier, taper un texte, piloter la musique ou couper le micro.</li><li>Plusieurs actions à la suite, avec une pause entre elles : lancer l'enregistrement OBS puis la musique, par exemple.</li><li>Des modèles prêts à l'emploi : micro Discord, enregistrement OBS, capture d'écran, calculatrice.</li></ul></div>
-  <div class="shots right"><figure><picture class="lt"><img src="img/shots/deck-dark.webp" srcset="img/shots/deck-dark.webp 1x, img/shots/deck-dark@2x.webp 2x" width="374" height="313" alt="Panneau Raccourcis : huit boutons, dont Micro Discord, OBS · enregistrer, Capture, Lecture / pause, Calculatrice et Lancer CS2" loading="lazy" decoding="async"></picture><picture class="dk"><img src="img/shots/deck-light.webp" srcset="img/shots/deck-light.webp 1x, img/shots/deck-light@2x.webp 2x" width="374" height="313" alt="Panneau Raccourcis : huit boutons, dont Micro Discord, OBS · enregistrer, Capture, Lecture / pause, Calculatrice et Lancer CS2" loading="lazy" decoding="async"></picture></figure></div>
+<div class="txt"><h3 data-t="22">Des raccourcis façon Stream Deck</h3><ul><li data-t="23">Une grille de boutons dans la barre, avec ton icône et ta couleur. Pas besoin de boîtier : les boutons sont à l'écran.</li><li data-t="24">Un bouton peut ouvrir une app, un fichier ou un lien, appuyer sur un raccourci clavier, taper un texte, piloter la musique ou couper le micro.</li><li data-t="25">Plusieurs actions à la suite, avec une pause entre elles : lancer l'enregistrement OBS puis la musique, par exemple.</li><li data-t="26">Des modèles prêts à l'emploi : micro Discord, enregistrement OBS, capture d'écran, calculatrice.</li></ul></div>
+<div class="shots right"><figure><picture class="lt"><img alt="Panneau Raccourcis : huit boutons, dont Micro Discord, OBS · enregistrer, Capture, Lecture / pause, Calculatrice et Lancer CS2" decoding="async" height="313" loading="lazy" src="img/shots/deck-dark.webp" srcset="img/shots/deck-dark.webp 1x, img/shots/deck-dark@2x.webp 2x" width="374"/></picture><picture class="dk"><img alt="Panneau Raccourcis : huit boutons, dont Micro Discord, OBS · enregistrer, Capture, Lecture / pause, Calculatrice et Lancer CS2" decoding="async" height="313" loading="lazy" src="img/shots/deck-light.webp" srcset="img/shots/deck-light.webp 1x, img/shots/deck-light@2x.webp 2x" width="374"/></picture></figure></div>
 </article><article class="feat flip" id="f-jeu">
-  <div class="txt"><h3>Une barre par écran, un mode Jeu</h3><ul><li>Chaque écran a sa barre, avec ses fenêtres et sa propre liste de widgets. « Copier la barre de… » reprend celle d'un autre écran.</li><li>En plein écran, la barre se range et dort à environ 0,1 % du processeur. Les minuteurs et les rappels sonnent quand même.</li><li>Trois modes, Global, Dev et Jeu, gardent chacun leurs widgets et leurs réglages d'énergie.</li><li>Boost, sous Windows : plan Performances élevées, mode Jeu de Windows, apps de fond fermées. Tout revient comme avant quand tu l'arrêtes.</li></ul></div>
-  <div class="shots"><figure><picture class="lt"><img src="img/shots/settings-dark.webp" srcset="img/shots/settings-dark.webp 1x, img/shots/settings-dark@2x.webp 2x" width="418" height="604" alt="Réglages : modes Global, Dev et Jeu, et les 9 styles" loading="lazy" decoding="async"></picture><picture class="dk"><img src="img/shots/settings-light.webp" srcset="img/shots/settings-light.webp 1x, img/shots/settings-light@2x.webp 2x" width="418" height="604" alt="Réglages : modes Global, Dev et Jeu, et les 9 styles" loading="lazy" decoding="async"></picture></figure></div>
+<div class="txt"><h3 data-t="27">Une barre par écran, un mode Jeu</h3><ul><li data-t="28">Chaque écran a sa barre, avec ses fenêtres et sa propre liste de widgets. « Copier la barre de… » reprend celle d'un autre écran.</li><li data-t="29">En plein écran, la barre se range et dort à environ 0,1 % du processeur. Les minuteurs et les rappels sonnent quand même.</li><li data-t="30">Trois modes, Global, Dev et Jeu, gardent chacun leurs widgets et leurs réglages d'énergie.</li><li data-t="31">Boost, sous Windows : plan Performances élevées, mode Jeu de Windows, apps de fond fermées. Tout revient comme avant quand tu l'arrêtes.</li></ul></div>
+<div class="shots"><figure><picture class="lt"><img alt="Réglages : modes Global, Dev et Jeu, et les 9 styles" decoding="async" height="604" loading="lazy" src="img/shots/settings-dark.webp" srcset="img/shots/settings-dark.webp 1x, img/shots/settings-dark@2x.webp 2x" width="418"/></picture><picture class="dk"><img alt="Réglages : modes Global, Dev et Jeu, et les 9 styles" decoding="async" height="604" loading="lazy" src="img/shots/settings-light.webp" srcset="img/shots/settings-light.webp 1x, img/shots/settings-light@2x.webp 2x" width="418"/></picture></figure></div>
 </article><article class="feat wide" id="f-perso">
-  <div class="txt"><h3>9 styles, et les menus assortis</h3><ul><li>Ay par défaut, puis Givre, Eau, Nuit, Solide, Pop, Catppuccin, Terminal et Clay. Chacun en clair et en sombre.</li><li>Les menus du clic droit prennent le style de la barre, pas celui de Windows.</li><li>Clic droit sur la barre, puis « Personnaliser le dock… » : glisse les widgets dedans et dehors. 3 tailles, en bas ou en haut.</li><li>Enregistre une barre sous un nom (« Jeu », « Travail ») et partage-la dans un fichier <code>.aybar</code>.</li></ul></div>
-  <div class="shots"><figure><picture class="lt"><source media="(max-width: 899px)" srcset="img/shots/edit-m-dark.webp 1x, img/shots/edit-m-dark@2x.webp 2x" width="830" height="558"><img src="img/shots/edit-dark.webp" srcset="img/shots/edit-dark.webp 1x, img/shots/edit-dark@2x.webp 2x" width="1380" height="558" alt="Mode personnalisation : la galerie de widgets au-dessus de la barre" loading="lazy" decoding="async"></picture><picture class="dk"><source media="(max-width: 899px)" srcset="img/shots/edit-m-light.webp 1x, img/shots/edit-m-light@2x.webp 2x" width="830" height="558"><img src="img/shots/edit-light.webp" srcset="img/shots/edit-light.webp 1x, img/shots/edit-light@2x.webp 2x" width="1380" height="558" alt="Mode personnalisation : la galerie de widgets au-dessus de la barre" loading="lazy" decoding="async"></picture></figure></div>
+<div class="txt"><h3 data-t="32">9 styles, et les menus assortis</h3><ul><li data-t="33">Ay par défaut, puis Givre, Eau, Nuit, Solide, Pop, Catppuccin, Terminal et Clay. Chacun en clair et en sombre.</li><li data-t="34">Les menus du clic droit prennent le style de la barre, pas celui de Windows.</li><li data-t="35">Clic droit sur la barre, puis « Personnaliser le dock… » : glisse les widgets dedans et dehors. 3 tailles, en bas ou en haut.</li><li data-t="36">Enregistre une barre sous un nom (« Jeu », « Travail ») et partage-la dans un fichier <code>.aybar</code>.</li></ul></div>
+<div class="shots"><figure><picture class="lt"><source height="580" media="(max-width: 899px)" srcset="img/shots/edit-m-dark.webp 1x, img/shots/edit-m-dark@2x.webp 2x" width="830"/><img alt="Mode personnalisation : la galerie de widgets au-dessus de la barre" decoding="async" height="580" loading="lazy" src="img/shots/edit-dark.webp" srcset="img/shots/edit-dark.webp 1x, img/shots/edit-dark@2x.webp 2x" width="1912"/></picture><picture class="dk"><source height="575" media="(max-width: 899px)" srcset="img/shots/edit-m-light.webp 1x, img/shots/edit-m-light@2x.webp 2x" width="830"/><img alt="Mode personnalisation : la galerie de widgets au-dessus de la barre" decoding="async" height="575" loading="lazy" src="img/shots/edit-light.webp" srcset="img/shots/edit-light.webp 1x, img/shots/edit-light@2x.webp 2x" width="1907"/></picture></figure></div>
 </article><article class="feat flip" id="f-accueil">
-  <div class="txt"><h3>Prête en trois étapes</h3><ul><li><b>Apparence</b> : clair ou sombre, et le style. La barre change sous tes yeux.</li><li><b>Écrans</b> : une barre sur chaque écran ou sur le principal, en bas ou en haut, et la barre de Windows masquée ou gardée.</li><li><b>Widgets</b> : un point de départ, Essentiel, Travail ou Jeu. Tu changes tout ensuite.</li><li>Tu peux passer l'accueil à tout moment, et le revoir depuis les Réglages. Tout est en français, des menus aux dates.</li></ul></div>
-  <div class="shots"><figure><picture class="lt"><img src="img/shots/welcome-dark.webp" srcset="img/shots/welcome-dark.webp 1x, img/shots/welcome-dark@2x.webp 2x" width="418" height="517" alt="Accueil d'AyBar, étape 1 sur 3 : Apparence, avec le choix clair ou sombre et les 9 styles" loading="lazy" decoding="async"></picture><picture class="dk"><img src="img/shots/welcome-light.webp" srcset="img/shots/welcome-light.webp 1x, img/shots/welcome-light@2x.webp 2x" width="418" height="517" alt="Accueil d'AyBar, étape 1 sur 3 : Apparence, avec le choix clair ou sombre et les 9 styles" loading="lazy" decoding="async"></picture></figure></div>
+<div class="txt"><h3 data-t="37">Prête en trois étapes</h3><ul><li data-t="38"><b>Apparence</b> : clair ou sombre, et le style. La barre change sous tes yeux.</li><li data-t="39"><b>Écrans</b> : une barre sur chaque écran ou sur le principal, en bas ou en haut, et la barre de Windows masquée ou gardée.</li><li data-t="40"><b>Widgets</b> : un point de départ, Essentiel, Travail ou Jeu. Tu changes tout ensuite.</li><li data-t="41">Tu peux passer l'accueil à tout moment, et le revoir depuis les Réglages. Tout est en français, des menus aux dates.</li></ul></div>
+<div class="shots"><figure><picture class="lt"><img alt="Accueil d'AyBar, étape 1 sur 3 : Apparence, avec le choix clair ou sombre et les 9 styles" decoding="async" height="517" loading="lazy" src="img/shots/welcome-dark.webp" srcset="img/shots/welcome-dark.webp 1x, img/shots/welcome-dark@2x.webp 2x" width="418"/></picture><picture class="dk"><img alt="Accueil d'AyBar, étape 1 sur 3 : Apparence, avec le choix clair ou sombre et les 9 styles" decoding="async" height="517" loading="lazy" src="img/shots/welcome-light.webp" srcset="img/shots/welcome-light.webp 1x, img/shots/welcome-light@2x.webp 2x" width="418"/></picture></figure></div>
 </article>
 </section>
-
-<section id="vie-privee" class="wrap" aria-labelledby="t-vie-privee">
-  <div class="sec-h">
-    <h2 id="t-vie-privee">Vie privée</h2>
-    <p>Pas de compte. Aucune statistique d'usage envoyée. AyBar ne se connecte que pour les fonctions que tu utilises.</p>
-  </div>
-  <ul class="facts">
-    <li>Réglages, tâches, notes, événements et temps d'écran restent dans <code>%APPDATA%\aybar</code>, sur ton PC.</li>
-    <li>Les connexions aux IA sont lues dans les fichiers de leurs propres outils. Elles ne sont jamais copiées ni modifiées.</li>
-    <li>Les jetons du vocal Discord et ton Secret sont chiffrés avec ta session Windows. Ils ne sont jamais exportés.</li>
-  </ul>
-  <h3 class="sub">Tous les appels réseau</h3>
-  <div class="table-wrap" tabindex="0" role="region" aria-label="Tous les appels réseau">
-    <table class="calls">
-      <thead><tr><th scope="col">Fonction</th><th scope="col">Service</th><th scope="col">Quand</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Météo</th><td>Open-Meteo, et ipwho.is pour situer la ville</td><td class="w">Tuile Météo affichée. ipwho.is seulement si aucune ville n'est réglée.</td></tr>
-        <tr><th scope="row">Agenda</th><td>Tes liens iCal (Google, iCloud, Outlook)</td><td class="w">Si tu en as ajouté.</td></tr>
-        <tr><th scope="row">Limites des IA</th><td>Claude, ChatGPT, Gemini, Cursor</td><td class="w">Tuile de l'IA dans la barre.</td></tr>
-        <tr><th scope="row">Foot</th><td>ESPN</td><td class="w">Si tu suis une équipe.</td></tr>
-        <tr><th scope="row">Spotify</th><td>open.spotify.com</td><td class="w">Nom et pochette d'un lien épinglé.</td></tr>
-        <tr><th scope="row">Discord vocal</th><td>Discord</td><td class="w">Connexion à ton app Discord, une fois puis au renouvellement du jeton.</td></tr>
-        <tr><th scope="row">Test de débit</th><td>Cloudflare</td><td class="w">Seulement quand tu cliques.</td></tr>
-        <tr><th scope="row">Aperçu d'un live Twitch</th><td>Twitch</td><td class="w">Quand un live Twitch joue dans ton navigateur.</td></tr>
-        <tr><th scope="row">Outils IA</th><td>nodejs.org et npm</td><td class="w">Quand tu installes Claude Code, Gemini CLI ou Codex CLI.</td></tr>
-        <tr><th scope="row">Mises à jour</th><td>GitHub</td><td class="w">30 s après le lancement, puis toutes les 4 h. Jamais pendant un jeu.</td></tr>
-      </tbody>
-    </table>
-  </div>
+<section aria-labelledby="t-vie-privee" class="wrap" id="vie-privee">
+<div class="sec-h">
+<h2 data-t="42" id="t-vie-privee">Vie privée</h2>
+<p data-t="43">Pas de compte. Aucune statistique d'usage envoyée. AyBar ne se connecte que pour les fonctions que tu utilises.</p>
+</div>
+<ul class="facts">
+<li data-t="44">Réglages, tâches, notes, événements et temps d'écran restent dans <code>%APPDATA%\aybar</code>, sur ton PC.</li>
+<li data-t="45">Les connexions aux IA sont lues dans les fichiers de leurs propres outils. Elles ne sont jamais copiées ni modifiées.</li>
+<li data-t="46">Les jetons du vocal Discord et ton Secret sont chiffrés avec ta session Windows. Ils ne sont jamais exportés.</li>
+</ul>
+<h3 class="sub" data-t="47">Tous les appels réseau</h3>
+<div aria-label="Tous les appels réseau" class="table-wrap" data-tl="" role="region" tabindex="0">
+<table class="calls">
+<thead><tr><th data-t="48" scope="col">Fonction</th><th data-t="49" scope="col">Service</th><th data-t="50" scope="col">Quand</th></tr></thead>
+<tbody>
+<tr><th data-t="51" scope="row">Météo</th><td data-t="52">Open-Meteo, et ipwho.is pour situer la ville</td><td class="w" data-t="53">Tuile Météo affichée. ipwho.is seulement si aucune ville n'est réglée.</td></tr>
+<tr><th data-t="54" scope="row">Agenda</th><td data-t="55">Tes liens iCal (Google, iCloud, Outlook)</td><td class="w" data-t="56">Si tu en as ajouté.</td></tr>
+<tr><th data-t="57" scope="row">Limites des IA</th><td data-t="58">Claude, ChatGPT, Gemini, Cursor</td><td class="w" data-t="59">Tuile de l'IA dans la barre.</td></tr>
+<tr><th data-t="60" scope="row">Foot</th><td data-t="61">ESPN</td><td class="w" data-t="62">Si tu suis une équipe.</td></tr>
+<tr><th data-t="63" scope="row">Spotify</th><td data-t="64">open.spotify.com</td><td class="w" data-t="65">Nom et pochette d'un lien épinglé.</td></tr>
+<tr><th data-t="66" scope="row">Discord vocal</th><td data-t="67">Discord</td><td class="w" data-t="68">Connexion à ton app Discord, une fois puis au renouvellement du jeton.</td></tr>
+<tr><th data-t="69" scope="row">Test de débit</th><td data-t="70">Cloudflare</td><td class="w" data-t="71">Seulement quand tu cliques.</td></tr>
+<tr><th data-t="72" scope="row">Aperçu d'un live Twitch</th><td data-t="73">Twitch</td><td class="w" data-t="74">Quand un live Twitch joue dans ton navigateur.</td></tr>
+<tr><th data-t="75" scope="row">Outils IA</th><td data-t="76">nodejs.org et npm</td><td class="w" data-t="77">Quand tu installes Claude Code, Gemini CLI ou Codex CLI.</td></tr>
+<tr><th data-t="78" scope="row">Mises à jour</th><td data-t="79">GitHub</td><td class="w" data-t="80">30 s après le lancement, puis toutes les 4 h. Jamais pendant un jeu.</td></tr>
+</tbody>
+</table>
+</div>
 </section>
-
-<section id="barre" class="wrap" aria-labelledby="t-barre">
-  <div class="sec-h">
-    <h2 id="t-barre">Et tout ce qu'on attend d'une barre</h2>
-    <p>Plus de 40 widgets au choix. Tu gardes ceux qui te servent.</p>
-  </div>
-  <article class="feat" id="f-apps">
-  <div class="txt"><h3>Tes apps, comme dans la barre de Windows</h3><ul><li>Les apps épinglées dans la barre de Windows sont reprises toutes seules, y compris celles du Microsoft Store.</li><li>Au survol, un aperçu en direct de chaque fenêtre, avec réduire, agrandir et fermer.</li><li>Maintiens une app sur une autre pour créer un dossier. Il prend la couleur que tu choisis.</li><li>Clic droit : fichiers récents de l'app, fenêtre privée pour les navigateurs, forcer l'arrêt.</li><li>Une app qui demande ton attention rebondit jusqu'à ce que tu l'ouvres.</li></ul></div>
-  <div class="shots right"><figure><picture class="lt"><img src="img/shots/apps-dark.webp" srcset="img/shots/apps-dark.webp 1x, img/shots/apps-dark@2x.webp 2x" width="608" height="361" alt="La barre AyBar : Démarrer, Recherche, Vue des tâches, les apps ouvertes et le dossier Jeux ouvert, avec Steam, Epic Games, Battle.net et Riot Client" loading="lazy" decoding="async"></picture><picture class="dk"><img src="img/shots/apps-light.webp" srcset="img/shots/apps-light.webp 1x, img/shots/apps-light@2x.webp 2x" width="608" height="361" alt="La barre AyBar : Démarrer, Recherche, Vue des tâches, les apps ouvertes et le dossier Jeux ouvert, avec Steam, Epic Games, Battle.net et Riot Client" loading="lazy" decoding="async"></picture></figure></div>
+<section aria-labelledby="t-barre" class="wrap" id="barre">
+<div class="sec-h">
+<h2 data-t="81" id="t-barre">Et tout ce qu'on attend d'une barre</h2>
+<p data-t="82">Plus de 40 widgets au choix. Tu gardes ceux qui te servent.</p>
+</div>
+<article class="feat" id="f-apps">
+<div class="txt"><h3 data-t="83">Tes apps, comme dans la barre de Windows</h3><ul><li data-t="84">Les apps épinglées dans la barre de Windows sont reprises toutes seules, y compris celles du Microsoft Store.</li><li data-t="85">Au survol, un aperçu en direct de chaque fenêtre, avec réduire, agrandir et fermer.</li><li data-t="86">Maintiens une app sur une autre pour créer un dossier. Il prend la couleur que tu choisis.</li><li data-t="87">Clic droit : fichiers récents de l'app, fenêtre privée pour les navigateurs, forcer l'arrêt.</li><li data-t="88">Une app qui demande ton attention rebondit jusqu'à ce que tu l'ouvres.</li></ul></div>
+<div class="shots right"><figure><picture class="lt"><img alt="La barre AyBar avec un dossier de jeux ouvert au-dessus des apps" decoding="async" height="482" loading="lazy" src="img/shots/apps-dark.webp" srcset="img/shots/apps-dark.webp 1x, img/shots/apps-dark@2x.webp 2x" width="467"/></picture><picture class="dk"><img alt="La barre AyBar avec un dossier de jeux ouvert au-dessus des apps" decoding="async" height="482" loading="lazy" src="img/shots/apps-light.webp" srcset="img/shots/apps-light.webp 1x, img/shots/apps-light@2x.webp 2x" width="467"/></picture></figure></div>
 </article><article class="feat flip" id="f-ia">
-  <div class="txt"><h3>Tes limites Claude, ChatGPT, Gemini et Cursor</h3><ul><li><b>Claude</b> : session de 5 h, semaine, Opus et Sonnet, pour plusieurs comptes. L'heure exacte du retour, et quand tu atteindras la limite à ce rythme.</li><li><b>ChatGPT</b> : session et semaine, lues dans les journaux de Codex CLI, sans appel réseau.</li><li><b>Gemini</b> (comptes Workspace et Code Assist) et <b>Cursor</b> : une tuile chacun.</li><li>Un chat Claude dans le panneau, avec ton compte Claude Code.</li><li>Il te manque Claude Code, Gemini CLI ou Codex CLI ? Il s'installe en un clic, sans droits administrateur.</li></ul></div>
-  <div class="shots"><figure><picture class="lt"><img src="img/shots/claude-dark.webp" srcset="img/shots/claude-dark.webp 1x, img/shots/claude-dark@2x.webp 2x" width="418" height="604" alt="Panneau Claude : deux comptes, session de 5 h à 42 %, semaine à 63 %, heure de retour" loading="lazy" decoding="async"></picture><picture class="dk"><img src="img/shots/claude-light.webp" srcset="img/shots/claude-light.webp 1x, img/shots/claude-light@2x.webp 2x" width="418" height="604" alt="Panneau Claude : deux comptes, session de 5 h à 42 %, semaine à 63 %, heure de retour" loading="lazy" decoding="async"></picture></figure></div>
+<div class="txt"><h3 data-t="89">Tes limites Claude, ChatGPT, Gemini et Cursor</h3><ul><li data-t="90"><b>Claude</b> : session de 5 h, semaine, Opus et Sonnet, pour plusieurs comptes. L'heure exacte du retour, et quand tu atteindras la limite à ce rythme.</li><li data-t="91"><b>ChatGPT</b> : session et semaine, lues dans les journaux de Codex CLI, sans appel réseau.</li><li data-t="92"><b>Gemini</b> (comptes Workspace et Code Assist) et <b>Cursor</b> : une tuile chacun.</li><li data-t="93">Un chat Claude dans le panneau, avec ton compte Claude Code.</li><li data-t="94">Il te manque Claude Code, Gemini CLI ou Codex CLI ? Il s'installe en un clic, sans droits administrateur.</li></ul></div>
+<div class="shots"><figure><picture class="lt"><img alt="Panneau Claude : deux comptes, session de 5 h à 42 %, semaine à 63 %, heure de retour" decoding="async" height="604" loading="lazy" src="img/shots/claude-dark.webp" srcset="img/shots/claude-dark.webp 1x, img/shots/claude-dark@2x.webp 2x" width="418"/></picture><picture class="dk"><img alt="Panneau Claude : deux comptes, session de 5 h à 42 %, semaine à 63 %, heure de retour" decoding="async" height="604" loading="lazy" src="img/shots/claude-light.webp" srcset="img/shots/claude-light.webp 1x, img/shots/claude-light@2x.webp 2x" width="418"/></picture></figure></div>
 </article><article class="feat" id="f-notes">
-  <div class="txt"><h3>Notes, tâches et agenda</h3><ul><li>Les notes sont enregistrées à chaque touche, avec une copie <code>.md</code> dans le dossier de ton choix. Un onglet Dessin en plus.</li><li>Les tâches ont une échéance, une heure et trois priorités. La prochaine se coche depuis la barre.</li><li>L'agenda relie Google, iCloud ou Outlook en 3 étapes : événements répétés, anniversaires, rappel 10 min avant.</li></ul></div>
-  <div class="shots grid"><figure><picture class="lt"><img src="img/shots/notes-dark.webp" srcset="img/shots/notes-dark.webp 1x, img/shots/notes-dark@2x.webp 2x" width="396" height="465" alt="Panneau Notes avec une liste de courses" loading="lazy" decoding="async"></picture><picture class="dk"><img src="img/shots/notes-light.webp" srcset="img/shots/notes-light.webp 1x, img/shots/notes-light@2x.webp 2x" width="396" height="465" alt="Panneau Notes avec une liste de courses" loading="lazy" decoding="async"></picture></figure><figure><picture class="lt"><img src="img/shots/todos-dark.webp" srcset="img/shots/todos-dark.webp 1x, img/shots/todos-dark@2x.webp 2x" width="396" height="398" alt="Panneau Tâches : trois tâches, dont une urgente pour aujourd'hui à 18:00" loading="lazy" decoding="async"></picture><picture class="dk"><img src="img/shots/todos-light.webp" srcset="img/shots/todos-light.webp 1x, img/shots/todos-light@2x.webp 2x" width="396" height="398" alt="Panneau Tâches : trois tâches, dont une urgente pour aujourd'hui à 18:00" loading="lazy" decoding="async"></picture></figure><figure class="span"><picture class="lt"><img src="img/shots/agenda-dark.webp" srcset="img/shots/agenda-dark.webp 1x, img/shots/agenda-dark@2x.webp 2x" width="792" height="533" alt="Panneau Agenda : le mois de décembre et la journée en cours" loading="lazy" decoding="async"></picture><picture class="dk"><img src="img/shots/agenda-light.webp" srcset="img/shots/agenda-light.webp 1x, img/shots/agenda-light@2x.webp 2x" width="792" height="533" alt="Panneau Agenda : le mois de décembre et la journée en cours" loading="lazy" decoding="async"></picture></figure></div>
+<div class="txt"><h3 data-t="95">Notes, tâches et agenda</h3><ul><li data-t="96">Les notes sont enregistrées à chaque touche, avec une copie <code>.md</code> dans le dossier de ton choix. Un onglet Dessin en plus.</li><li data-t="97">Les tâches ont une échéance, une heure et trois priorités. La prochaine se coche depuis la barre.</li><li data-t="98">L'agenda relie Google, iCloud ou Outlook en 3 étapes : événements répétés, anniversaires, rappel 10 min avant.</li></ul></div>
+<div class="shots grid"><figure><picture class="lt"><img alt="Panneau Notes avec une liste de courses" decoding="async" height="465" loading="lazy" src="img/shots/notes-dark.webp" srcset="img/shots/notes-dark.webp 1x, img/shots/notes-dark@2x.webp 2x" width="396"/></picture><picture class="dk"><img alt="Panneau Notes avec une liste de courses" decoding="async" height="465" loading="lazy" src="img/shots/notes-light.webp" srcset="img/shots/notes-light.webp 1x, img/shots/notes-light@2x.webp 2x" width="396"/></picture></figure><figure><picture class="lt"><img alt="Panneau Tâches : trois tâches, dont une urgente pour aujourd'hui à 18:00" decoding="async" height="398" loading="lazy" src="img/shots/todos-dark.webp" srcset="img/shots/todos-dark.webp 1x, img/shots/todos-dark@2x.webp 2x" width="396"/></picture><picture class="dk"><img alt="Panneau Tâches : trois tâches, dont une urgente pour aujourd'hui à 18:00" decoding="async" height="398" loading="lazy" src="img/shots/todos-light.webp" srcset="img/shots/todos-light.webp 1x, img/shots/todos-light@2x.webp 2x" width="396"/></picture></figure><figure class="span"><picture class="lt"><img alt="Panneau Agenda : le mois de décembre et la journée en cours" decoding="async" height="533" loading="lazy" src="img/shots/agenda-dark.webp" srcset="img/shots/agenda-dark.webp 1x, img/shots/agenda-dark@2x.webp 2x" width="792"/></picture><picture class="dk"><img alt="Panneau Agenda : le mois de décembre et la journée en cours" decoding="async" height="533" loading="lazy" src="img/shots/agenda-light.webp" srcset="img/shots/agenda-light.webp 1x, img/shots/agenda-light@2x.webp 2x" width="792"/></picture></figure></div>
 </article><article class="feat flip" id="f-systeme">
-  <div class="txt"><h3>Le coin système</h3><ul><li>Son : sortie, micro et volume app par app, avec les niveaux en direct.</li><li>Réseau : débit en direct, test de débit en 10 s quand tu cliques. Tes adresses IP restent masquées, pratique en stream.</li><li>Bluetooth : tes appareils et leur batterie.</li><li>Les icônes cachées (<kbd>^</kbd>) et la langue du clavier sont là aussi.</li></ul></div>
-  <div class="shots grid"><figure><picture class="lt"><img src="img/shots/status-dark.webp" srcset="img/shots/status-dark.webp 1x, img/shots/status-dark@2x.webp 2x" width="396" height="589" alt="Panneau Son : sortie, micro et volume de Discord, Chrome, Spotify et Edge" loading="lazy" decoding="async"></picture><picture class="dk"><img src="img/shots/status-light.webp" srcset="img/shots/status-light.webp 1x, img/shots/status-light@2x.webp 2x" width="396" height="589" alt="Panneau Son : sortie, micro et volume de Discord, Chrome, Spotify et Edge" loading="lazy" decoding="async"></picture></figure><figure><picture class="lt"><img src="img/shots/network-dark.webp" srcset="img/shots/network-dark.webp 1x, img/shots/network-dark@2x.webp 2x" width="374" height="604" alt="Panneau Réseau : Ethernet à 1 Gb/s, débit en direct, deux appareils Bluetooth, test de débit, adresses IP masquées" loading="lazy" decoding="async"></picture><picture class="dk"><img src="img/shots/network-light.webp" srcset="img/shots/network-light.webp 1x, img/shots/network-light@2x.webp 2x" width="374" height="604" alt="Panneau Réseau : Ethernet à 1 Gb/s, débit en direct, deux appareils Bluetooth, test de débit, adresses IP masquées" loading="lazy" decoding="async"></picture></figure></div>
+<div class="txt"><h3 data-t="99">Le coin système</h3><ul><li data-t="100">Son : sortie, micro et volume app par app, avec les niveaux en direct.</li><li data-t="101">Réseau : débit en direct, test de débit en 10 s quand tu cliques. Tes adresses IP restent masquées, pratique en stream.</li><li data-t="102">Bluetooth : tes appareils et leur batterie.</li><li data-t="103">Les icônes cachées (<kbd>^</kbd>) et la langue du clavier sont là aussi.</li></ul></div>
+<div class="shots grid"><figure><picture class="lt"><img alt="Panneau Son : haut-parleurs, micro, et le volume d'OBS Studio, de Spotify et des sons système" decoding="async" height="561" loading="lazy" src="img/shots/status-dark.webp" srcset="img/shots/status-dark.webp 1x, img/shots/status-dark@2x.webp 2x" width="396"/></picture><picture class="dk"><img alt="Panneau Son : haut-parleurs, micro, et le volume d'OBS Studio, de Spotify et des sons système" decoding="async" height="561" loading="lazy" src="img/shots/status-light.webp" srcset="img/shots/status-light.webp 1x, img/shots/status-light@2x.webp 2x" width="396"/></picture></figure><figure><picture class="lt"><img alt="Panneau Réseau : Ethernet à 1 Gb/s, débit en direct, un clavier Bluetooth, test de débit, adresses IP masquées" decoding="async" height="604" loading="lazy" src="img/shots/network-dark.webp" srcset="img/shots/network-dark.webp 1x, img/shots/network-dark@2x.webp 2x" width="374"/></picture><picture class="dk"><img alt="Panneau Réseau : Ethernet à 1 Gb/s, débit en direct, un clavier Bluetooth, test de débit, adresses IP masquées" decoding="async" height="604" loading="lazy" src="img/shots/network-light.webp" srcset="img/shots/network-light.webp 1x, img/shots/network-light@2x.webp 2x" width="374"/></picture></figure></div>
 </article><article class="feat" id="f-temps">
-  <div class="txt"><h3>Ton temps d'écran</h3><ul><li>L'app au premier plan est comptée toutes les 5 s. Rien n'est compté après 5 min sans souris ni clavier, ni quand la session est verrouillée.</li><li>Par app, par heure et sur 7 jours, avec des catégories et des limites douces.</li><li>« Ma journée se termine à » : tes soirées après minuit comptent pour la veille.</li></ul></div>
-  <div class="shots right"><figure><picture class="lt"><img src="img/shots/screentime-dark.webp" srcset="img/shots/screentime-dark.webp 1x, img/shots/screentime-dark@2x.webp 2x" width="418" height="604" alt="Panneau Temps d'écran : 1 h 33 aujourd'hui, moyenne de 6 h 13 par jour, Visual Studio Code en tête" loading="lazy" decoding="async"></picture><picture class="dk"><img src="img/shots/screentime-light.webp" srcset="img/shots/screentime-light.webp 1x, img/shots/screentime-light@2x.webp 2x" width="418" height="604" alt="Panneau Temps d'écran : 1 h 33 aujourd'hui, moyenne de 6 h 13 par jour, Visual Studio Code en tête" loading="lazy" decoding="async"></picture></figure></div>
+<div class="txt"><h3 data-t="104">Ton temps d'écran</h3><ul><li data-t="105">L'app au premier plan est comptée toutes les 5 s. Rien n'est compté après 5 min sans souris ni clavier, ni quand la session est verrouillée.</li><li data-t="106">Par app, par heure et sur 7 jours, avec des catégories et des limites douces.</li><li data-t="107">« Ma journée se termine à » : tes soirées après minuit comptent pour la veille.</li></ul></div>
+<div class="shots right"><figure><picture class="lt"><img alt="Panneau Temps d'écran : 1 h 33 aujourd'hui, moyenne de 6 h 13 par jour, Visual Studio Code en tête" decoding="async" height="604" loading="lazy" src="img/shots/screentime-dark.webp" srcset="img/shots/screentime-dark.webp 1x, img/shots/screentime-dark@2x.webp 2x" width="418"/></picture><picture class="dk"><img alt="Panneau Temps d'écran : 1 h 33 aujourd'hui, moyenne de 6 h 13 par jour, Visual Studio Code en tête" decoding="async" height="604" loading="lazy" src="img/shots/screentime-light.webp" srcset="img/shots/screentime-light.webp 1x, img/shots/screentime-light@2x.webp 2x" width="418"/></picture></figure></div>
 </article>
 </section>
-
-<section id="cout" class="wrap" aria-labelledby="t-cout">
-  <div class="sec-h">
-    <h2 id="t-cout">Ce que ça coûte</h2>
-    <p>Mesures relevées, avec le lieu et la date. Quand un jeu passe en plein écran, la barre se range et dort.</p>
-  </div>
-  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="t-cout">
-    <table>
-      <thead><tr><th scope="col">Mesure</th><th scope="col">Valeur</th><th scope="col">Où et quand</th></tr></thead>
-      <tbody><tr><th scope="row">Barre affichée, au repos</th><td class="v num">~0,6–1 % CPU, ~85 Mo</td><td class="w">Windows 11, mémoire privée comme dans le Gestionnaire des tâches</td></tr><tr><th scope="row">Mode Éco (auto sur PC de 8 Go ou moins, ou sur batterie)</th><td class="v num">~0,2 % CPU, ~70 Mo</td><td class="w">Windows 11</td></tr><tr><th scope="row">Jeu en plein écran, barre rangée ou session verrouillée</th><td class="v num">~0,1 % CPU, mémoire rendue</td><td class="w">Windows 11</td></tr><tr><th scope="row">Clic sur une tuile → son panneau à l'écran</th><td class="v num">51 ms au pire sur 30 panneaux</td><td class="w">Linux en mode simulé, Xvfb, rendu logiciel, 2 déc. 2026</td></tr><tr><th scope="row">Mémoire, tous les processus Electron</th><td class="v num">~210 Mo (PSS, 7 processus)</td><td class="w">même relevé Linux, 40 s après le lancement, 1er déc. 2026</td></tr></tbody>
-    </table>
-  </div>
-  <p class="note">Les chiffres Linux viennent du mode simulé : ils servent à suivre les régressions, pas à promettre un résultat sur ton PC.</p>
+<section aria-labelledby="t-cout" class="wrap" id="cout">
+<div class="sec-h">
+<h2 data-t="108" id="t-cout">Ce que ça coûte</h2>
+<p data-t="109">Mesures relevées, avec le lieu et la date. Quand un jeu passe en plein écran, la barre se range et dort.</p>
+</div>
+<div aria-labelledby="t-cout" class="table-wrap" role="region" tabindex="0">
+<table>
+<thead><tr><th data-t="110" scope="col">Mesure</th><th data-t="111" scope="col">Valeur</th><th data-t="112" scope="col">Où et quand</th></tr></thead>
+<tbody><tr><th data-t="113" scope="row">Barre affichée, au repos</th><td class="v num" data-t="114">~0,6–1 % CPU, ~85 Mo</td><td class="w" data-t="115">Windows 11, mémoire privée comme dans le Gestionnaire des tâches</td></tr><tr><th data-t="116" scope="row">Mode Éco (auto sur PC de 8 Go ou moins, ou sur batterie)</th><td class="v num" data-t="117">~0,2 % CPU, ~70 Mo</td><td class="w" data-t="118">Windows 11</td></tr><tr><th data-t="119" scope="row">Jeu en plein écran, barre rangée ou session verrouillée</th><td class="v num" data-t="120">~0,1 % CPU, mémoire rendue</td><td class="w" data-t="121">Windows 11</td></tr><tr><th data-t="122" scope="row">Clic sur une tuile → son panneau à l'écran</th><td class="v num" data-t="123">51 ms au pire sur 30 panneaux</td><td class="w" data-t="124">Linux en mode simulé, Xvfb, rendu logiciel, 2 déc. 2026</td></tr><tr><th data-t="125" scope="row">Mémoire, tous les processus Electron</th><td class="v num" data-t="126">~210 Mo (PSS, 7 processus)</td><td class="w" data-t="127">même relevé Linux, 40 s après le lancement, 1er déc. 2026</td></tr></tbody>
+</table>
+</div>
+<p class="note" data-t="128">Les chiffres Linux viennent du mode simulé : ils servent à suivre les régressions, pas à promettre un résultat sur ton PC.</p>
 </section>
-
-<section id="nouveautes" class="wrap" aria-labelledby="t-nouveautes">
-  <div class="sec-h">
-    <h2 id="t-nouveautes">Nouveautés</h2>
-    <p>Les dernières versions, lues sur GitHub. AyBar se met à jour tout seul, jamais pendant un jeu.</p>
-  </div>
-  <div class="rel-list" id="rel-list" aria-busy="true" aria-live="polite">
-    <div class="rel sk-rel" aria-hidden="true"><div><span class="sk"></span></div><div><span class="sk"></span><span class="sk w80"></span></div></div>
-    <div class="rel sk-rel" aria-hidden="true"><div><span class="sk"></span></div><div><span class="sk"></span><span class="sk w60"></span></div></div>
-  </div>
-  <p class="links"><a href="https://github.com/aymanmechal/AyBar/releases">Toutes les versions <svg class="i" width="16" height="16" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></p>
+<section aria-labelledby="t-nouveautes" class="wrap" id="nouveautes">
+<div class="sec-h">
+<h2 data-t="129" id="t-nouveautes">Nouveautés</h2>
+<p data-t="130">Les dernières versions, lues sur GitHub. AyBar se met à jour tout seul, jamais pendant un jeu.</p>
+</div>
+<div aria-busy="true" aria-live="polite" class="rel-list" id="rel-list">
+<div aria-hidden="true" class="rel sk-rel"><div><span class="sk"></span></div><div><span class="sk"></span><span class="sk w80"></span></div></div>
+<div aria-hidden="true" class="rel sk-rel"><div><span class="sk"></span></div><div><span class="sk"></span><span class="sk w60"></span></div></div>
+</div>
+<p class="links" data-t="131"><a href="https://github.com/aymanmechal/AyBar/releases">Toutes les versions <svg aria-hidden="true" class="i" fill="currentColor" focusable="false" height="16" viewbox="0 0 256 256" width="16"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></a></p>
 </section>
-
-<section id="installer" class="wrap" aria-labelledby="t-installer">
-  <div class="sec-h">
-    <h2 id="t-installer">Installer</h2>
-    <p>Un installeur pour ton compte Windows, sans droits administrateur.</p>
-  </div>
-  <ol class="steps">
-    <li><span>Télécharge <code>AyBar-Setup-<span data-ver>x.y.z</span>.exe</code> avec le bouton ci-dessous.</span></li>
-    <li><span>Lance-le. L'accueil te fait choisir en trois étapes : l'apparence, tes écrans, tes widgets.</span></li>
-    <li><span>C'est tout. Les mises à jour se téléchargent en arrière-plan et s'installent quand tu n'es pas là, jamais pendant un jeu.</span></li>
-  </ol>
-  <div class="get">
-    <a class="btn primary big"  href="https://github.com/aymanmechal/AyBar/releases/latest" data-dl aria-busy="true"><svg class="i" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></svg>Télécharger pour Windows</a>
-    <p class="dl-meta" data-dl-meta aria-live="polite"><span class="sk" aria-hidden="true"></span></p>
-  </div>
-  <div class="boxes">
-    <div class="box">
-      <h3><svg class="i" width="22" height="22" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M120,136V96a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm8,48a12,12,0,1,0-12-12A12,12,0,0,0,128,184ZM224,56v56c0,52.72-25.52,84.67-46.93,102.19-23.06,18.86-46,25.27-47,25.53a8,8,0,0,1-4.2,0c-1-.26-23.91-6.67-47-25.53C57.52,196.67,32,164.72,32,112V56A16,16,0,0,1,48,40H208A16,16,0,0,1,224,56Zm-16,0L48,56l0,56c0,37.3,13.82,67.51,41.07,89.81A128.25,128.25,0,0,0,128,223.62a129.3,129.3,0,0,0,39.41-22.2C194.34,179.16,208,149.07,208,112Z"/></svg>Si Windows affiche un avertissement</h3>
-      <p>AyBar n'est pas encore signé. Au premier lancement, SmartScreen peut bloquer l'installeur :</p>
-      <div class="ss" aria-hidden="true"><div class="t">Windows a protégé votre ordinateur</div><div class="b"><u>Informations complémentaires</u> &nbsp;→&nbsp; Exécuter quand même</div></div>
-      <ol>
-        <li>Clique sur « Informations complémentaires ».</li>
-        <li>Clique sur « Exécuter quand même ».</li>
-      </ol>
-      <p class="muted">Le code est public sur GitHub. L'installeur y est construit à chaque version.</p>
-    </div>
-    <div class="box">
-      <h3><svg class="i" width="22" height="22" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M229,214.25A8,8,0,0,1,217.76,213C216.39,211.27,184,169.86,184,88A56,56,0,0,0,72,88c0,81.86-32.37,123.27-33.75,125a8,8,0,0,1-12.51-10c.15-.2,7.69-9.9,15.13-28.74C47.77,156.8,56,127.64,56,88a72,72,0,0,1,144,0c0,39.64,8.23,68.8,15.13,86.28,7.48,18.94,15.06,28.64,15.14,28.74A8,8,0,0,1,229,214.25ZM100,88a12,12,0,1,0,12,12A12,12,0,0,0,100,88Zm68,12a12,12,0,1,0-12,12A12,12,0,0,0,168,100ZM99.58,128.84a8,8,0,0,0-7.15,14.31l32,16a7.94,7.94,0,0,0,7.15,0l32-16a8,8,0,0,0-7.16-14.31L128,143.05ZM128,176a54.07,54.07,0,0,0-47,28.11,8,8,0,1,0,14,7.78,37.35,37.35,0,0,1,66,0,8,8,0,0,0,14-7.78A54.07,54.07,0,0,0,128,176Z"/></svg>Linux, en aperçu</h3>
-      <p>Une AppImage et un paquet <code>.deb</code> sont joints à chaque version. Ils n'ont pas encore été testés dans une vraie session de bureau. X11 seulement.</p>
-      <p class="links"><a href="https://github.com/aymanmechal/AyBar/releases/latest">Fichiers de la dernière version <svg class="i" width="16" height="16" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></p>
-    </div>
-  </div>
-  <p class="note">Pour quitter : Réglages → Quitter AyBar, ou l'icône AyBar dans la zone de notification. Pour désinstaller : Paramètres de Windows, comme n'importe quelle app. Ta barre des tâches revient et AyBar ne démarre plus avec Windows.</p>
+<section aria-labelledby="t-installer" class="wrap" id="installer">
+<div class="sec-h">
+<h2 data-t="132" id="t-installer">Installer</h2>
+<p data-t="133">Un installeur pour ton compte Windows, sans droits administrateur.</p>
+</div>
+<ol class="steps">
+<li data-t="134"><span>Télécharge <code>AyBar-Setup-<span data-ver="">x.y.z</span>.exe</code> avec le bouton ci-dessous.</span></li>
+<li data-t="135"><span>Lance-le. L'accueil te fait choisir en trois étapes : l'apparence, tes écrans, tes widgets.</span></li>
+<li data-t="136"><span>C'est tout. Les mises à jour se téléchargent en arrière-plan et s'installent quand tu n'es pas là, jamais pendant un jeu.</span></li>
+</ol>
+<div class="get">
+<a aria-busy="true" class="btn primary big" data-dl="" data-t="137" href="https://github.com/aymanmechal/AyBar/releases/latest"><svg aria-hidden="true" class="i" fill="currentColor" focusable="false" height="20" viewbox="0 0 256 256" width="20"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"></path></svg>Télécharger pour Windows</a>
+<p aria-live="polite" class="dl-meta" data-dl-meta=""><span aria-hidden="true" class="sk"></span></p>
+</div>
+<div class="boxes">
+<div class="box">
+<h3 data-t="138"><svg aria-hidden="true" class="i" fill="currentColor" focusable="false" height="22" viewbox="0 0 256 256" width="22"><path d="M120,136V96a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm8,48a12,12,0,1,0-12-12A12,12,0,0,0,128,184ZM224,56v56c0,52.72-25.52,84.67-46.93,102.19-23.06,18.86-46,25.27-47,25.53a8,8,0,0,1-4.2,0c-1-.26-23.91-6.67-47-25.53C57.52,196.67,32,164.72,32,112V56A16,16,0,0,1,48,40H208A16,16,0,0,1,224,56Zm-16,0L48,56l0,56c0,37.3,13.82,67.51,41.07,89.81A128.25,128.25,0,0,0,128,223.62a129.3,129.3,0,0,0,39.41-22.2C194.34,179.16,208,149.07,208,112Z"></path></svg>Si Windows affiche un avertissement</h3>
+<p data-t="139">AyBar n'est pas encore signé. Au premier lancement, SmartScreen peut bloquer l'installeur :</p>
+<div aria-hidden="true" class="ss"><div class="t">Windows a protégé votre ordinateur</div><div class="b"><u>Informations complémentaires</u>  →  Exécuter quand même</div></div>
+<ol>
+<li data-t="140">Clique sur « Informations complémentaires ».</li>
+<li data-t="141">Clique sur « Exécuter quand même ».</li>
+</ol>
+<p class="muted" data-t="142">Le code est public sur GitHub. L'installeur y est construit à chaque version.</p>
+</div>
+<div class="box">
+<h3 data-t="143"><svg aria-hidden="true" class="i" fill="currentColor" focusable="false" height="22" viewbox="0 0 256 256" width="22"><path d="M229,214.25A8,8,0,0,1,217.76,213C216.39,211.27,184,169.86,184,88A56,56,0,0,0,72,88c0,81.86-32.37,123.27-33.75,125a8,8,0,0,1-12.51-10c.15-.2,7.69-9.9,15.13-28.74C47.77,156.8,56,127.64,56,88a72,72,0,0,1,144,0c0,39.64,8.23,68.8,15.13,86.28,7.48,18.94,15.06,28.64,15.14,28.74A8,8,0,0,1,229,214.25ZM100,88a12,12,0,1,0,12,12A12,12,0,0,0,100,88Zm68,12a12,12,0,1,0-12,12A12,12,0,0,0,168,100ZM99.58,128.84a8,8,0,0,0-7.15,14.31l32,16a7.94,7.94,0,0,0,7.15,0l32-16a8,8,0,0,0-7.16-14.31L128,143.05ZM128,176a54.07,54.07,0,0,0-47,28.11,8,8,0,1,0,14,7.78,37.35,37.35,0,0,1,66,0,8,8,0,0,0,14-7.78A54.07,54.07,0,0,0,128,176Z"></path></svg>Linux, en aperçu</h3>
+<p data-t="144">Une AppImage et un paquet <code>.deb</code> sont joints à chaque version. Ils n'ont pas encore été testés dans une vraie session de bureau. X11 seulement.</p>
+<p class="links" data-t="145"><a href="https://github.com/aymanmechal/AyBar/releases/latest">Fichiers de la dernière version <svg aria-hidden="true" class="i" fill="currentColor" focusable="false" height="16" viewbox="0 0 256 256" width="16"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></a></p>
+</div>
+</div>
+<p class="note" data-t="146">Pour quitter : Réglages → Quitter AyBar, ou l'icône AyBar dans la zone de notification. Pour désinstaller : Paramètres de Windows, comme n'importe quelle app. Ta barre des tâches revient et AyBar ne démarre plus avec Windows.</p>
 </section>
-
 </main>
-
 <footer class="wrap">
-  <div class="row">
-    <div class="who"><img src="img/logo.svg" width="28" height="28" alt="">AyBar, fait par Ayman.</div>
-    <nav aria-label="Liens">
-      <a href="https://github.com/aymanmechal/AyBar"><svg class="i" width="16" height="16" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg> Code sur GitHub</a>
-      <a href="https://github.com/aymanmechal/AyBar/releases">Versions</a>
-      <a href="https://github.com/aymanmechal/AyBar/issues">Signaler un problème</a>
-    </nav>
-  </div>
-  <p>Captures : l'app en mode simulé, avec des données fictives. Polices : Bricolage Grotesque et Instrument Sans, sous licence SIL Open Font License (<a href="fonts/OFL-bricolagegrotesque.txt">Bricolage</a>, <a href="fonts/OFL-instrumentsans.txt">Instrument</a>). Icônes : Phosphor (MIT). Windows est une marque de Microsoft. AyBar n'est pas affilié à Microsoft.</p>
+<div class="row">
+<div class="who"><img alt="" height="28" src="img/logo.svg" width="28"/>AyBar, fait par Ayman.</div>
+<nav aria-label="Liens" data-tl="">
+<a data-t="147" href="https://github.com/aymanmechal/AyBar"><svg aria-hidden="true" class="i" fill="currentColor" focusable="false" height="16" viewbox="0 0 256 256" width="16"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"></path></svg> Code sur GitHub</a>
+<a data-t="148" href="https://github.com/aymanmechal/AyBar/releases">Versions</a>
+<a data-t="149" href="https://github.com/aymanmechal/AyBar/issues">Signaler un problème</a>
+</nav>
+</div>
+<p data-t="150">Captures : l'app, avec des exemples à la place des données personnelles. Polices : Bricolage Grotesque et Instrument Sans, sous licence SIL Open Font License (<a href="fonts/OFL-bricolagegrotesque.txt">Bricolage</a>, <a href="fonts/OFL-instrumentsans.txt">Instrument</a>). Icônes : Phosphor (MIT). Windows est une marque de Microsoft. AyBar n'est pas affilié à Microsoft.</p>
 </footer>
-
-<div class="dock" role="navigation" aria-label="Sections">
-  <a class="home" href="#main" aria-label="Haut de la page"><img src="img/logo.svg" width="32" height="32" alt=""></a>
-  <nav><a href="#fonctions">Fonctions</a><a href="#vie-privee">Vie privée</a><a href="#cout">Ce que ça coûte</a><a href="#nouveautes">Nouveautés</a><a href="#installer">Installer</a></nav>
-  <span class="sp"></span>
-  <span class="ver num" id="dock-ver"></span>
-  <button class="btn quiet" id="theme" type="button" aria-pressed="false" aria-label="Changer de thème"><span class="sun"><svg class="i" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg></span><span class="moon"><svg class="i" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg></span></button>
-  <a class="btn primary"  href="https://github.com/aymanmechal/AyBar/releases/latest" data-dl aria-busy="true"><svg class="i" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 256 256" fill="currentColor"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></svg><span class="long">Télécharger pour Windows</span><span class="short">Télécharger</span></a>
+<div aria-label="Sections" class="dock" data-tl="" role="navigation">
+<a aria-label="Haut de la page" class="home" data-tl="" href="#main"><img alt="" height="32" src="img/logo.svg" width="32"/></a>
+<nav><a data-t="151" href="#fonctions">Fonctions</a><a data-t="152" href="#vie-privee">Vie privée</a><a data-t="153" href="#cout">Ce que ça coûte</a><a data-t="154" href="#nouveautes">Nouveautés</a><a data-t="155" href="#installer">Installer</a></nav>
+<span class="sp"></span>
+<span class="ver num" id="dock-ver"></span>
+<button aria-label="Changer de thème" aria-pressed="false" class="btn quiet" data-tl="" id="theme" type="button"><span class="sun"><svg aria-hidden="true" class="i" fill="currentColor" focusable="false" height="20" viewbox="0 0 256 256" width="20"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"></path></svg></span><span class="moon"><svg aria-hidden="true" class="i" fill="currentColor" focusable="false" height="20" viewbox="0 0 256 256" width="20"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"></path></svg></span></button>
+<a aria-busy="true" class="btn primary" data-dl="" data-t="156" href="https://github.com/aymanmechal/AyBar/releases/latest"><svg aria-hidden="true" class="i" fill="currentColor" focusable="false" height="20" viewbox="0 0 256 256" width="20"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"></path></svg><span class="long">Télécharger pour Windows</span><span class="short">Télécharger</span></a>
 </div>
 
-<script src="app.js" defer></script>
+<script defer="" src="app.js"></script>
+<script src="i18n.js"></script>
 </body>
 </html>

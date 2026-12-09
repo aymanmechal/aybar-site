@@ -4,7 +4,9 @@ const API = 'https://api.github.com/repos/aymanmechal/AyBar/releases';
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const dateFr = (iso) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+const EN = document.documentElement.lang === 'en'; // i18n.js passe la page en anglais hors navigateur français
+const tr = (fr, en) => (EN ? en : fr);
+const dateFr = (iso) => new Date(iso).toLocaleDateString(tr('fr-FR', 'en-US'), { day: 'numeric', month: 'long', year: 'numeric' });
 
 // ---------- Thème : suit Windows / le système, ou le choix fait ici (gardé) ----------
 const root = document.documentElement;
@@ -13,7 +15,7 @@ const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : media.
 function drawTheme() {
   const b = $('#theme');
   b.setAttribute('aria-pressed', String(isDark()));
-  b.setAttribute('aria-label', isDark() ? 'Passer en clair' : 'Passer en sombre');
+  b.setAttribute('aria-label', isDark() ? tr('Passer en clair', 'Switch to light') : tr('Passer en sombre', 'Switch to dark'));
   b.title = b.getAttribute('aria-label');
 }
 $('#theme').addEventListener('click', () => {
@@ -54,14 +56,14 @@ async function loadLatest() {
     const mb = Math.round(exe.size / 1e6);
     for (const m of metas) {
       m.classList.remove('err');
-      m.replaceChildren(el('b', '', 'Version ' + ver), document.createTextNode(' · ' + dateFr(rel.published_at) + ' · ' + exe.name + (mb ? ' · ' + mb + ' Mo' : '')));
+      m.replaceChildren(el('b', '', 'Version ' + ver), document.createTextNode(' · ' + dateFr(rel.published_at) + ' · ' + exe.name + (mb ? ' · ' + mb + tr(' Mo', ' MB') : '')));
     }
     $('#dock-ver').textContent = 'v' + ver;
     for (const s of $$('[data-ver]')) s.textContent = ver;
   } catch (e) {
     // Le lien reste sur la page des versions de GitHub
     for (const a of $$('[data-dl]')) a.removeAttribute('aria-busy');
-    for (const m of metas) { m.classList.add('err'); m.textContent = 'Version introuvable pour l’instant. Le bouton ouvre la page des versions sur GitHub.'; }
+    for (const m of metas) { m.classList.add('err'); m.textContent = tr('Version introuvable pour l’instant. Le bouton ouvre la page des versions sur GitHub.', 'Version not found right now. The button opens the releases page on GitHub.'); }
   }
 }
 
@@ -93,11 +95,11 @@ async function loadNews() {
       row.append(head, ul);
       return row;
     }).filter(Boolean);
-    if (!rows.length) return state('Pas encore de notes', 'Les prochaines versions apparaîtront ici.');
+    if (!rows.length) return state(tr('Pas encore de notes', 'No notes yet'), tr('Les prochaines versions apparaîtront ici.', 'Upcoming versions will show up here.'));
     box.replaceChildren(...rows);
     box.removeAttribute('aria-busy');
   } catch (e) {
-    state('Nouveautés indisponibles', 'GitHub ne répond pas pour l’instant. Toutes les notes sont sur la page des versions.');
+    state(tr('Nouveautés indisponibles', 'What’s new is unavailable'), tr('GitHub ne répond pas pour l’instant. Toutes les notes sont sur la page des versions.', 'GitHub isn’t answering right now. All notes are on the releases page.'));
   }
 }
 

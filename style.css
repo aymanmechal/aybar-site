@@ -110,10 +110,8 @@ img { display: block; max-width: 100%; height: auto; }
 /* Captures de l'app : barre et panneaux en contraste inverse (barre sombre sur le site clair, claire sur le site sombre).
    Fichiers nommés d'après le thème d'AyBar ; .lt = site clair, .dk = site sombre. Les ombres de l'app sont retirées à la capture,
    celle-ci suit la forme de l'image (coins, espace entre panneau et barre). */
-.hero-shot img, .shots img { filter: drop-shadow(0 2px 4px rgb(var(--shadow-rgb) / .10)) drop-shadow(0 20px 28px rgb(var(--shadow-rgb) / .22)); }
-.hero-shot { margin-top: var(--s-7); }
-.hero-shot img { width: 100%; }
-@media (max-width: 899px) { .hero-shot img { max-width: 678px; } .feat.wide .shots img { width: auto; } }
+.shots img { filter: drop-shadow(0 2px 4px rgb(var(--shadow-rgb) / .10)) drop-shadow(0 20px 28px rgb(var(--shadow-rgb) / .22)); }
+@media (max-width: 899px) { .feat.wide .shots img { width: auto; } }
 
 /* Sections */
 section { padding-top: var(--s-9); }
@@ -253,3 +251,7 @@ footer p { margin-top: var(--s-4); max-width: 80ch; }
 .sk.w80 { width: 80%; } .sk.w60 { width: 60%; }
 #theme .sun, #theme[aria-pressed="true"] .moon { display: none; }
 #theme[aria-pressed="true"] .sun { display: contents; }
+
+.hero-video { margin-top: var(--s-7); }
+.hero-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; background: #1C1512;
+  box-shadow: 0 2px 4px rgb(var(--shadow-rgb) / .10), 0 20px 40px rgb(var(--shadow-rgb) / .25); }
