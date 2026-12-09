@@ -66,7 +66,7 @@ img { display: block; max-width: 100%; height: auto; }
 .i { flex: none; }
 .num { font-variant-numeric: tabular-nums; }
 .muted { color: var(--muted); }
-.wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--s-6); }
+.wrap { max-width: 1200px; margin: 0 auto; padding-inline: var(--s-6); }
 ::-webkit-scrollbar { width: 12px; } ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 10px; border: 3px solid var(--bg); }
 .skip { position: absolute; left: 12px; top: -60px; background: var(--surface); color: var(--ink); padding: 12px 16px; border-radius: var(--r-ctl); z-index: 30; }
@@ -231,7 +231,7 @@ footer p { margin-top: var(--s-4); max-width: 80ch; }
   .feat.wide .txt ul { margin-top: var(--s-5); }
 }
 @media (max-width: 767px) {
-  .wrap { padding: 0 var(--s-4); }
+  .wrap { padding-inline: var(--s-4); }
   .hero { padding-top: var(--s-7); }
   .brand { margin-bottom: var(--s-7); }
   section { padding-top: var(--s-8); }
