@@ -1,5 +1,5 @@
 'use strict';
-// Seul appel réseau du site : l'API publique de GitHub (dernière version et notes de version).
+// Seul appel réseau du site : l'API publique de GitHub (dernières versions d'AyBar et d'AyBar 2, notes de version).
 const API = 'https://api.github.com/repos/aymanmechal/AyBar/releases';
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -106,5 +106,14 @@ async function loadNews() {
   }
 }
 
+// ---------- AyBar 2 : lien direct vers la dernière alpha (sans réponse, il reste sur la page des versions) ----------
+async function loadAlpha() {
+  const [rel] = await getJson('https://api.github.com/repos/aymanmechal/AyBar-2/releases?per_page=1');
+  const exe = rel.assets.find((a) => a.name.endsWith('.exe'));
+  $('#dl-alpha').href = exe.browser_download_url;
+  $('#alpha-meta').textContent = rel.tag_name.replace(/^v/, '') + ' · ' + dateFr(rel.published_at) + ' · ' + (exe.size / 1e6).toLocaleString(tr('fr-FR', 'en-US'), { maximumFractionDigits: 1 }) + tr(' Mo', ' MB');
+}
+
 loadLatest();
 loadNews();
+loadAlpha().catch(() => {});

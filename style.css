@@ -85,6 +85,8 @@ img { display: block; max-width: 100%; height: auto; }
 .btn:active { transform: scale(.96); }
 .btn.primary { background: var(--accent); color: var(--on-accent); }
 .btn.primary:hover { background: color-mix(in srgb, var(--accent) 86%, var(--ink)); }
+.btn.soft { background: var(--sunk); color: var(--ink); }
+.btn.soft:hover { background: color-mix(in srgb, var(--sunk) 88%, var(--ink)); }
 .btn.quiet { color: var(--ink); padding: 10px; }
 .btn.quiet:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
 .btn.big { padding: 15px 22px; font-size: 16px; }
@@ -107,6 +109,9 @@ img { display: block; max-width: 100%; height: auto; }
 /* faits en bref : une ligne de pastilles sous le bouton */
 .strip { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-5); }
 .strip li { font-size: var(--text-sm); font-weight: 600; padding: 6px 12px; border-radius: var(--r-pill); background: var(--surface); }
+/* lien vers l'alpha, sous les pastilles */
+.next { margin-top: var(--s-4); color: var(--muted); }
+.next a { font-weight: 600; }
 /* Captures de l'app : barre et panneaux en contraste inverse (barre sombre sur le site clair, claire sur le site sombre).
    Fichiers nommés d'après le thème d'AyBar ; .lt = site clair, .dk = site sombre. Les ombres de l'app sont retirées à la capture,
    celle-ci suit la forme de l'image (coins, espace entre panneau et barre). */
@@ -145,6 +150,11 @@ section { padding-top: var(--s-9); }
 .feat.wide .txt { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-7); }
 .feat.wide .txt ul { margin-top: 0; }
 .feat.wide .shots img { width: 100%; }
+/* AyBar 2 : quatre panneaux sous la barre */
+.feat.wide .shots.four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); align-items: start; }
+.feat.wide .shots.four img { width: 100%; }
+@container (max-width: 899px) { .feat.wide .shots.four > figure { grid-column: span 2; } }
+@container (max-width: 519px) { .feat.wide .shots.four > figure { grid-column: 1 / -1; } }
 kbd { font: 600 12px/1 var(--font-text); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-xs); padding: 2px 6px; }
 code { font-size: .92em; background: var(--sunk); padding: 1px 5px; border-radius: var(--r-xs); }
 
